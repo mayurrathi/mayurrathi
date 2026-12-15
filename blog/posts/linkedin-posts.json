@@ -1,16 +1,18 @@
-[
-  {
-    "title": "A Guide to Building Impactful Developer Communities",
-    "slug": "https://www.linkedin.com/in/mayurrathi26/recent-activity/articles/",
-    "excerpt": "Lessons from building and scaling technical communities globally: what works, what fails, and how to measure real return rate and impact.",
-    "date": "2024-01-15T00:00:00Z",
-    "category": "Community",
-    "tags": [
-      "community",
-      "developer-ecosystems",
-      "linkedin"
-    ],
-    "readTime": "5 min read",
-    "source": "LinkedIn"
-  }
-]
+{
+  "items": [
+    {
+      "title": "A Guide to Building Impactful Developer Communities",
+      "slug": "https://www.linkedin.com/in/mayurrathi26/recent-activity/articles/",
+      "embedUrl": "",
+      "excerpt": "Lessons from building and scaling technical communities globally: what works, what fails, and how to measure real return rate and impact.",
+      "date": "2024-01-15",
+      "category": "Community",
+      "tags": [
+        "community",
+        "developer-ecosystems",
+        "linkedin"
+      ],
+      "readTime": "5 min read"
+    }
+  ]
+}

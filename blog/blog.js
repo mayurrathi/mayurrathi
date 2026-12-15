@@ -127,15 +127,19 @@
     grid.innerHTML = "";
 
     posts.forEach(function (post) {
-      const anchor = document.createElement("a");
-      anchor.className = "blog-card";
-      anchor.href = post.isExternal ? post.slug : "post.html?slug=" + encodeURIComponent(post.slug);
-      if (post.isExternal) {
-        anchor.target = "_blank";
-        anchor.rel = "noopener";
+      const hasEmbed = post.embedUrl && post.embedUrl.indexOf("https://www.linkedin.com/embed/") === 0;
+      const cardEl = document.createElement(hasEmbed ? "article" : "a");
+      cardEl.className = "blog-card";
+
+      if (!hasEmbed) {
+        cardEl.href = post.isExternal ? post.slug : "post.html?slug=" + encodeURIComponent(post.slug);
+        if (post.isExternal) {
+          cardEl.target = "_blank";
+          cardEl.rel = "noopener";
+        }
       }
 
-      if (post.cover) {
+      if (post.cover && !hasEmbed) {
         const coverWrap = document.createElement("div");
         coverWrap.className = "blog-card-cover-wrap";
         const img = document.createElement("img");
@@ -144,7 +148,7 @@
         img.alt = cleanText(post.title);
         img.loading = "lazy";
         coverWrap.appendChild(img);
-        anchor.appendChild(coverWrap);
+        cardEl.appendChild(coverWrap);
       }
 
       const meta = document.createElement("div");
@@ -178,19 +182,40 @@
       excerpt.className = "blog-card-excerpt";
       excerpt.textContent = cleanText(post.excerpt);
 
-      anchor.appendChild(meta);
-      anchor.appendChild(title);
-      anchor.appendChild(excerpt);
+      cardEl.appendChild(meta);
+      cardEl.appendChild(title);
+      cardEl.appendChild(excerpt);
+
+      if (hasEmbed) {
+        const embedWrap = document.createElement("div");
+        embedWrap.className = "linkedin-embed-wrap";
+        const iframe = document.createElement("iframe");
+        iframe.className = "linkedin-embed-frame";
+        iframe.src = post.embedUrl;
+        iframe.title = cleanText(post.title);
+        iframe.loading = "lazy";
+        iframe.allowFullscreen = true;
+        embedWrap.appendChild(iframe);
+        cardEl.appendChild(embedWrap);
+
+        const openLink = document.createElement("a");
+        openLink.href = post.slug;
+        openLink.target = "_blank";
+        openLink.rel = "noopener";
+        openLink.className = "text-action-link";
+        openLink.textContent = "Open on LinkedIn";
+        cardEl.appendChild(openLink);
+      }
 
       const tagsList = Array.isArray(post.tags) ? post.tags : [];
       if (tagsList.length) {
         const topics = document.createElement("p");
         topics.className = "blog-card-topics";
         topics.textContent = "Topics: " + tagsList.join(" · ");
-        anchor.appendChild(topics);
+        cardEl.appendChild(topics);
       }
 
-      grid.appendChild(anchor);
+      grid.appendChild(cardEl);
     });
   }
 

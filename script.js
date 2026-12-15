@@ -11,10 +11,12 @@
     if (!header) return;
 
     function syncHeader() {
-      header.classList.toggle("is-scrolled", window.scrollY > 18);
+      const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      header.classList.toggle("is-scrolled", y > 18);
     }
 
     window.addEventListener("scroll", syncHeader, { passive: true });
+    document.addEventListener("scroll", syncHeader, { passive: true, capture: true });
     syncHeader();
   }
 

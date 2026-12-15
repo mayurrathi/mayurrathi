@@ -9,19 +9,24 @@ async function fetchAllBlogPosts(basePath = '') {
 
     let allPosts = [];
 
-    // 1. Fetch LinkedIn curated articles (local JSON)
+    // 1. Fetch LinkedIn curated articles & embeds (local JSON)
     try {
         const liRes = await fetch(linkedinUrl);
         if (liRes.ok) {
             const liData = await liRes.json();
-            const liPosts = (liData || []).map(item => ({
-                ...item,
-                tags: Array.isArray(item.tags) ? item.tags : [],
-                excerpt: item.excerpt || '',
-                readTime: item.readTime || '',
-                category: item.category || 'Community',
-                isExternal: true
-            }));
+            const liItems = Array.isArray(liData) ? liData : (liData && Array.isArray(liData.items) ? liData.items : []);
+            const liPosts = liItems
+                .filter(item => item && item.title && item.slug)
+                .map(item => ({
+                    ...item,
+                    tags: Array.isArray(item.tags) ? item.tags : [],
+                    excerpt: item.excerpt || '',
+                    readTime: item.readTime || '',
+                    category: item.category || 'Community',
+                    embedUrl: item.embedUrl || '',
+                    source: 'LinkedIn',
+                    isExternal: true
+                }));
             allPosts = allPosts.concat(liPosts);
         }
     } catch (e) {

@@ -32,3 +32,24 @@ collections:
       - { label: "Author", name: "author", widget: "string", default: "Mayur Rathi" }
       - { label: "Cover Image", name: "cover", widget: "image", required: false, choose_url: false }
       - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "linkedin"
+    label: "LinkedIn Posts"
+    files:
+      - label: "Curated LinkedIn Posts & Embeds"
+        name: "linkedin_posts"
+        file: "blog/posts/linkedin-posts.json"
+        format: "json"
+        fields:
+          - label: "Posts"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Title / Headline", name: "title", widget: "string" }
+              - { label: "LinkedIn Post URL", name: "slug", widget: "string" }
+              - { label: "LinkedIn Embed URL (optional iframe src)", name: "embedUrl", widget: "string", required: false }
+              - { label: "Summary / Excerpt", name: "excerpt", widget: "text", required: false }
+              - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Category", name: "category", widget: "string", default: "Community" }
+              - { label: "Read Time", name: "readTime", widget: "string", default: "3 min read", required: false }
+              - { label: "Tags", name: "tags", widget: "list", required: false }

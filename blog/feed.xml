@@ -7,6 +7,14 @@
     <language>en-us</language>
     <atom:link href="https://mayur.bhopal.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Architecting Enterprise Customer Experience with GECX, Google CCAI, and Google ADK</title>
+      <link>https://mayur.bhopal.dev/blog/post.html?slug=architecting-gecx-ccai-agentic-ai</link>
+      <description>How hybrid deterministic flows, generative playbooks, Python cloud webhooks, and multi-agent ADK architectures reach 95% enterprise voice containment.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <guid>https://mayur.bhopal.dev/blog/post.html?slug=architecting-gecx-ccai-agentic-ai</guid>
+      <category>Architecture</category>
+    </item>
+    <item>
       <title>Building AI Communities from Zero to Thousands</title>
       <link>https://mayur.bhopal.dev/blog/post.html?slug=building-ai-communities-from-zero</link>
       <description>How I scaled GDG Cloud Bhopal from 21 to thousands of members: the playbook behind grassroots developer community building.</description>

@@ -1,5 +1,21 @@
 [
     {
+        "slug": "architecting-gecx-ccai-agentic-ai",
+        "title": "Architecting Enterprise Customer Experience with GECX, Google CCAI, and Google ADK",
+        "excerpt": "How hybrid deterministic flows, generative playbooks, Python cloud webhooks, and multi-agent ADK architectures reach 95% enterprise voice containment.",
+        "category": "Architecture",
+        "tags": [
+            "gecx",
+            "google-ccai",
+            "agentic-ai",
+            "google-adk"
+        ],
+        "date": "2026-12-15",
+        "readTime": "7 min read",
+        "author": "Mayur Rathi",
+        "cover": ""
+    },
+    {
         "slug": "building-ai-communities-from-zero",
         "title": "Building AI Communities from Zero to Thousands",
         "excerpt": "How I scaled GDG Cloud Bhopal from 21 to thousands of members: the playbook behind grassroots developer community building.",
