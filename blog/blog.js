@@ -1,216 +1,291 @@
-/* ════════════════════════════════════════════════════
-   Blog Listing — JavaScript
-   Fuse.js search, category filtering, dynamic grid
-   ════════════════════════════════════════════════════ */
+/* ==========================================================================
+   Mayur Rathi | Blog Listing Script (Zero External API Dependencies)
+   ========================================================================== */
 
 (function () {
-    'use strict';
+  "use strict";
 
-    // ── Particle Background (lighter version for blog) ──
-    const canvas = document.getElementById('bg-canvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let particles = [];
+  let allPosts = [];
+  let fuse = null;
+  let activeCategory = "all";
 
-        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 1.5 + 0.3;
-                this.speedX = (Math.random() - 0.5) * 0.2;
-                this.speedY = (Math.random() - 0.5) * 0.2;
-                this.opacity = Math.random() * 0.2 + 0.05;
-                this.hue = 165 + Math.random() * 30;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.x > canvas.width) this.x = 0;
-                if (this.y < 0) this.y = canvas.height;
-                if (this.y > canvas.height) this.y = 0;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `hsla(${this.hue}, 70%, 60%, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        resizeCanvas();
-        const count = Math.min(40, Math.floor((canvas.width * canvas.height) / 25000));
-        for (let i = 0; i < count; i++) particles.push(new Particle());
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animate);
-        }
-        animate();
-        window.addEventListener('resize', resizeCanvas);
+  function initHeaderAndTheme() {
+    const header = document.getElementById("site-header");
+    if (header) {
+      const syncHeader = function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 18);
+      };
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
     }
 
-    // ── State ──
-    let allPosts = [];
-    let fuse = null;
-    let activeCategory = 'all';
-
-    // ── Load Posts ──
-    async function loadPosts() {
-        try {
-            const rawPosts = await window.fetchAllBlogPosts('');
-            allPosts = (rawPosts || []).filter(p => p && p.slug !== 'test' && (p.title || '').toLowerCase() !== 'test');
-
-            // Initialize Fuse.js search if loaded
-            if (typeof Fuse !== 'undefined') {
-                fuse = new Fuse(allPosts, {
-                    keys: [
-                        { name: 'title', weight: 3 },
-                        { name: 'excerpt', weight: 2 },
-                        { name: 'tags', weight: 1 },
-                        { name: 'category', weight: 1 }
-                    ],
-                    threshold: 0.4,
-                    includeScore: true,
-                    ignoreLocation: true
-                });
-            }
-
-            // Build category filters
-            buildCategoryFilters();
-
-            // Render posts
-            renderPosts(allPosts);
-
-        } catch (err) {
-            document.getElementById('blog-grid').innerHTML = '<p style="color:var(--text-secondary);">Failed to load posts.</p>';
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      const applyTheme = function (theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          themeBtn.setAttribute("aria-label", "Switch to light mode");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeBtn.setAttribute("aria-label", "Switch to dark mode");
         }
+      };
+
+      const saved = localStorage.getItem("portfolio_theme");
+      applyTheme(saved === "dark" ? "dark" : "light");
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        localStorage.setItem("portfolio_theme", next);
+        applyTheme(next);
+      });
     }
 
-    // ── Build Category Filters ──
-    function buildCategoryFilters() {
-        const categories = [...new Set(allPosts.map(p => p.category))];
-        const container = document.getElementById('category-filters');
-        categories.forEach(cat => {
-            const btn = document.createElement('button');
-            btn.className = 'filter-btn';
-            btn.dataset.category = cat;
-            btn.textContent = cat;
-            btn.addEventListener('click', () => {
-                activeCategory = cat;
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                applyFilters();
-            });
-            container.appendChild(btn);
+    const openBtn = document.getElementById("mobile-menu-btn");
+    const closeBtn = document.getElementById("mobile-drawer-close");
+    const drawer = document.getElementById("mobile-drawer");
+    if (openBtn && closeBtn && drawer) {
+      const setDrawer = function (open) {
+        drawer.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+        openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open) {
+          closeBtn.focus();
+        } else {
+          openBtn.focus();
+        }
+      };
+
+      openBtn.addEventListener("click", function () { setDrawer(true); });
+      closeBtn.addEventListener("click", function () { setDrawer(false); });
+      drawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          drawer.classList.remove("is-open");
+          drawer.setAttribute("aria-hidden", "true");
+          openBtn.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
         });
+      });
+    }
+  }
 
-        // "All" button handler
-        document.querySelector('.filter-btn[data-category="all"]').addEventListener('click', () => {
-            activeCategory = 'all';
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            document.querySelector('.filter-btn[data-category="all"]').classList.add('active');
-            applyFilters();
+  function cleanText(str) {
+    return (str || "").replace(/\s*—\s*/g, ": ");
+  }
+
+  function buildCategoryFilters() {
+    const container = document.getElementById("category-filters");
+    if (!container) return;
+
+    const categories = Array.from(new Set(allPosts.map(function (p) {
+      return p.category || "Article";
+    })));
+
+    const hasLinkedIn = allPosts.some(function (p) {
+      return p.isExternal || p.source === "LinkedIn";
+    });
+    if (hasLinkedIn && categories.indexOf("LinkedIn") === -1) {
+      categories.push("LinkedIn");
+    }
+
+    categories.forEach(function (cat) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "segment-btn";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", "false");
+      btn.setAttribute("data-category", cat);
+      btn.textContent = cat;
+      container.appendChild(btn);
+    });
+
+    container.querySelectorAll("[data-category]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeCategory = btn.getAttribute("data-category") || "all";
+        container.querySelectorAll("[data-category]").forEach(function (b) {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
         });
+        applyFilters();
+      });
+    });
+  }
+
+  function renderPosts(posts) {
+    const grid = document.getElementById("blog-grid");
+    const noResults = document.getElementById("no-results");
+    if (!grid || !noResults) return;
+
+    if (!posts.length) {
+      grid.innerHTML = "";
+      noResults.hidden = false;
+      return;
     }
 
-    // ── Render Posts ──
-    function renderPosts(posts) {
-        const grid = document.getElementById('blog-grid');
-        const noResults = document.getElementById('no-results');
+    noResults.hidden = true;
+    grid.innerHTML = "";
 
-        if (posts.length === 0) {
-            grid.innerHTML = '';
-            noResults.style.display = 'block';
-            return;
-        }
+    posts.forEach(function (post) {
+      const anchor = document.createElement("a");
+      anchor.className = "blog-card";
+      anchor.href = post.isExternal ? post.slug : "post.html?slug=" + encodeURIComponent(post.slug);
+      if (post.isExternal) {
+        anchor.target = "_blank";
+        anchor.rel = "noopener";
+      }
 
-        noResults.style.display = 'none';
-        grid.innerHTML = posts.map(post => {
-            const coverHtml = post.cover
-                ? `<img src="${post.cover}" alt="${post.title}" class="blog-card-cover" loading="lazy" />`
-                : '';
+      if (post.cover) {
+        const coverWrap = document.createElement("div");
+        coverWrap.className = "blog-card-cover-wrap";
+        const img = document.createElement("img");
+        img.className = "blog-card-cover";
+        img.src = post.cover;
+        img.alt = cleanText(post.title);
+        img.loading = "lazy";
+        coverWrap.appendChild(img);
+        anchor.appendChild(coverWrap);
+      }
 
-            const link = post.isExternal ? post.slug : `post.html?slug=${post.slug}`;
-            const target = post.isExternal ? 'target="_blank" rel="noopener"' : '';
-            const tagsList = Array.isArray(post.tags) ? post.tags : [];
-            const categoryLabel = post.category || 'Article';
-            const excerptText = post.excerpt || '';
-            const readTimeLabel = post.readTime || '';
+      const meta = document.createElement("div");
+      meta.className = "blog-card-meta tabular";
 
-            return `
-        <a href="${link}" ${target} class="blog-card">
-          ${coverHtml}
-          <span class="blog-card-category">${categoryLabel}</span>
-          <h2>${post.title}</h2>
-          <p>${excerptText}</p>
-          <div class="blog-card-tags">
-            ${tagsList.map(t => `<span class="blog-card-tag">#${t}</span>`).join('')}
-          </div>
-          <div class="blog-card-footer">
-            <span class="material-symbols-outlined">calendar_today</span>
-            ${new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            <span style="margin-left:auto;">${readTimeLabel}</span>
-          </div>
-        </a>
-      `;
-        }).join('');
-    }
+      const leftMeta = document.createElement("span");
+      const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+      leftMeta.textContent =
+        (post.category || "Article") +
+        " · " +
+        formattedDate +
+        (post.readTime ? " · " + post.readTime : "");
+      meta.appendChild(leftMeta);
 
-    // ── Apply Filters (search + category) ──
-    function applyFilters() {
-        const query = document.getElementById('search-input').value.trim();
-        let results = allPosts;
+      if (post.isExternal || post.source === "LinkedIn") {
+        const sourceSpan = document.createElement("span");
+        sourceSpan.className = "blog-card-source";
+        sourceSpan.textContent = "LinkedIn";
+        meta.appendChild(sourceSpan);
+      }
 
-        // Apply search
-        if (query) {
-            if (fuse) {
-                results = fuse.search(query).map(r => r.item);
-            } else {
-                const q = query.toLowerCase();
-                results = results.filter(p =>
-                    (p.title || '').toLowerCase().includes(q) ||
-                    (p.excerpt || '').toLowerCase().includes(q) ||
-                    (p.category || '').toLowerCase().includes(q)
-                );
-            }
-        }
+      const title = document.createElement("h2");
+      title.className = "blog-card-title";
+      title.textContent = cleanText(post.title);
 
-        // Apply category filter
-        if (activeCategory !== 'all') {
-            results = results.filter(p => p.category === activeCategory);
-        }
+      const excerpt = document.createElement("p");
+      excerpt.className = "blog-card-excerpt";
+      excerpt.textContent = cleanText(post.excerpt);
 
-        renderPosts(results);
-    }
+      anchor.appendChild(meta);
+      anchor.appendChild(title);
+      anchor.appendChild(excerpt);
 
-    // ── Search Input ──
-    const searchInput = document.getElementById('search-input');
-    if (searchInput) {
-        let debounce;
-        searchInput.addEventListener('input', () => {
-            clearTimeout(debounce);
-            debounce = setTimeout(applyFilters, 200);
+      const tagsList = Array.isArray(post.tags) ? post.tags : [];
+      if (tagsList.length) {
+        const topics = document.createElement("p");
+        topics.className = "blog-card-topics";
+        topics.textContent = "Topics: " + tagsList.join(" · ");
+        anchor.appendChild(topics);
+      }
+
+      grid.appendChild(anchor);
+    });
+  }
+
+  function applyFilters() {
+    const searchInput = document.getElementById("search-input");
+    const query = searchInput ? searchInput.value.trim() : "";
+    let results = allPosts;
+
+    if (query) {
+      if (fuse) {
+        results = fuse.search(query).map(function (r) {
+          return r.item;
         });
-
-        // Keyboard shortcut ⌘K or Ctrl+K
-        document.addEventListener('keydown', (e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-                e.preventDefault();
-                searchInput.focus();
-            }
-            if (e.key === 'Escape') {
-                searchInput.blur();
-                searchInput.value = '';
-                applyFilters();
-            }
+      } else {
+        const q = query.toLowerCase();
+        results = results.filter(function (p) {
+          return (
+            (p.title || "").toLowerCase().indexOf(q) !== -1 ||
+            (p.excerpt || "").toLowerCase().indexOf(q) !== -1 ||
+            (p.category || "").toLowerCase().indexOf(q) !== -1
+          );
         });
+      }
     }
 
-    // ── Init ──
+    if (activeCategory === "LinkedIn") {
+      results = results.filter(function (p) {
+        return p.isExternal || p.source === "LinkedIn";
+      });
+    } else if (activeCategory !== "all") {
+      results = results.filter(function (p) {
+        return (p.category || "Article") === activeCategory;
+      });
+    }
+
+    renderPosts(results);
+  }
+
+  function initSearch() {
+    const searchInput = document.getElementById("search-input");
+    if (!searchInput) return;
+
+    let debounce;
+    searchInput.addEventListener("input", function () {
+      clearTimeout(debounce);
+      debounce = setTimeout(applyFilters, 180);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      if (e.key === "Escape" && document.activeElement === searchInput) {
+        searchInput.blur();
+        searchInput.value = "";
+        applyFilters();
+      }
+    });
+  }
+
+  async function loadPosts() {
+    const grid = document.getElementById("blog-grid");
+    try {
+      const raw = await window.fetchAllBlogPosts("");
+      allPosts = (raw || []).filter(function (p) {
+        return p && p.slug && p.slug !== "test" && (p.title || "").toLowerCase() !== "test";
+      });
+
+      if (typeof Fuse !== "undefined") {
+        fuse = new Fuse(allPosts, {
+          keys: [
+            { name: "title", weight: 3 },
+            { name: "excerpt", weight: 2 },
+            { name: "tags", weight: 1 },
+            { name: "category", weight: 1 }
+          ],
+          threshold: 0.4,
+          includeScore: true,
+          ignoreLocation: true
+        });
+      }
+
+      buildCategoryFilters();
+      renderPosts(allPosts);
+    } catch (err) {
+      if (grid) {
+        grid.innerHTML = "<p class=\"item-body\">Unable to load local posts.</p>";
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initHeaderAndTheme();
+    initSearch();
     loadPosts();
-
+  });
 })();

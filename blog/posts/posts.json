@@ -1,21 +1,8 @@
 [
     {
-        "slug": "test",
-        "title": "Test",
-        "excerpt": "",
-        "category": "Article",
-        "tags": [
-            "Test"
-        ],
-        "date": "2026-07-19",
-        "readTime": "5 min read",
-        "author": "Mayur Rathi",
-        "cover": ""
-    },
-    {
         "slug": "building-ai-communities-from-zero",
         "title": "Building AI Communities from Zero to Thousands",
-        "excerpt": "How I scaled GDG Cloud Bhopal from 21 to 2,400+ members in under 12 months — the playbook behind grassroots developer community building.",
+        "excerpt": "How I scaled GDG Cloud Bhopal from 21 to thousands of members: the playbook behind grassroots developer community building.",
         "category": "Community",
         "tags": [
             "community",
@@ -30,7 +17,7 @@
     {
         "slug": "genai-hackathon-playbook",
         "title": "The GenAI Hackathon Playbook: Lessons from 1,100+ Participants",
-        "excerpt": "What I learned orchestrating Capgemini's largest GenAI hackathon — from ideation to 24 client-ready use cases.",
+        "excerpt": "What I learned orchestrating a global GenAI hackathon from ideation to 24 client-ready use cases.",
         "category": "Tutorial",
         "tags": [
             "genai",
@@ -44,7 +31,7 @@
     },
     {
         "slug": "cloud-certifications-strategy",
-        "title": "Driving 300% Growth in Cloud Certifications — A Program Manager's Approach",
+        "title": "Driving 300% Growth in Cloud Certifications: A Program Manager's Approach",
         "excerpt": "The systems and SOPs behind achieving a 300% YoY increase in technical certifications at scale.",
         "category": "Article",
         "tags": [
