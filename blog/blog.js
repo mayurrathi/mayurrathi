@@ -21,24 +21,39 @@
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
+      const meta = document.querySelector('meta[name="color-scheme"]');
       const applyTheme = function (theme) {
         if (theme === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
+          if (meta) meta.setAttribute("content", "dark");
           themeBtn.setAttribute("aria-label", "Switch to light mode");
         } else {
           document.documentElement.removeAttribute("data-theme");
+          if (meta) meta.setAttribute("content", "light");
           themeBtn.setAttribute("aria-label", "Switch to dark mode");
         }
       };
 
-      const saved = localStorage.getItem("portfolio_theme");
-      applyTheme(saved === "dark" ? "dark" : "light");
+      let saved = null;
+      try {
+        saved = localStorage.getItem("portfolio_theme");
+      } catch (e) { /* storage blocked */ }
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(saved ? (saved === "dark" ? "dark" : "light") : (prefersDark ? "dark" : "light"));
 
       themeBtn.addEventListener("click", function () {
         const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         const next = isDark ? "light" : "dark";
-        localStorage.setItem("portfolio_theme", next);
+        try {
+          localStorage.setItem("portfolio_theme", next);
+        } catch (e) { /* storage blocked */ }
         applyTheme(next);
+      });
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === "portfolio_theme" && e.newValue) {
+          applyTheme(e.newValue === "dark" ? "dark" : "light");
+        }
       });
     }
 
@@ -139,15 +154,29 @@
         }
       }
 
-      if (post.cover && !hasEmbed) {
+      if (!hasEmbed) {
         const coverWrap = document.createElement("div");
         coverWrap.className = "blog-card-cover-wrap";
-        const img = document.createElement("img");
-        img.className = "blog-card-cover";
-        img.src = post.cover;
-        img.alt = cleanText(post.title);
-        img.loading = "lazy";
-        coverWrap.appendChild(img);
+        if (post.cover) {
+          const img = document.createElement("img");
+          img.className = "blog-card-cover";
+          img.src = post.cover;
+          img.alt = cleanText(post.title);
+          img.loading = "lazy";
+          coverWrap.appendChild(img);
+        } else {
+          const plate = document.createElement("div");
+          plate.className = "blog-card-plate";
+          const kicker = document.createElement("span");
+          kicker.className = "blog-plate-kicker";
+          kicker.textContent = (post.source === "LinkedIn" ? "LinkedIn · " : "") + (post.category || "Article");
+          const plateTitle = document.createElement("span");
+          plateTitle.className = "blog-plate-title";
+          plateTitle.textContent = cleanText(post.title);
+          plate.appendChild(kicker);
+          plate.appendChild(plateTitle);
+          coverWrap.appendChild(plate);
+        }
         cardEl.appendChild(coverWrap);
       }
 

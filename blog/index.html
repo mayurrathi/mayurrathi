@@ -23,8 +23,24 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="../portfolio.css?v=20261215" />
-  <link rel="stylesheet" href="blog.css?v=20261215" />
+  <link rel="stylesheet" href="../portfolio.css?v=20261215b" />
+  <link rel="stylesheet" href="blog.css?v=20261215b" />
+
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("portfolio_theme");
+        var dark = t ? t === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.querySelector('meta[name="color-scheme"]').content = "dark";
+        } else {
+          document.querySelector('meta[name="color-scheme"]').content = "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="alternate" type="application/rss+xml" title="Mayur Rathi Writing" href="feed.xml" />
   <link rel="canonical" href="https://mayur.bhopal.dev/blog/" />
@@ -160,8 +176,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
-  <script src="fetchPosts.js?v=20261215"></script>
-  <script src="blog.js?v=20261215"></script>
+  <script src="fetchPosts.js?v=20261215b"></script>
+  <script src="blog.js?v=20261215b"></script>
 </body>
 
 </html>

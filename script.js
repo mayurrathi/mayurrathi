@@ -20,28 +20,77 @@
     syncHeader();
   }
 
+  function applyStoredTheme(theme) {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const btn = document.getElementById("theme-toggle");
+    if (theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      if (meta) meta.setAttribute("content", "dark");
+      if (btn) btn.setAttribute("aria-label", "Switch to light mode");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      if (meta) meta.setAttribute("content", "light");
+      if (btn) btn.setAttribute("aria-label", "Switch to dark mode");
+    }
+  }
+
   function initThemeToggle() {
     const btn = document.getElementById("theme-toggle");
     if (!btn) return;
 
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        btn.setAttribute("aria-label", "Switch to light mode");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        btn.setAttribute("aria-label", "Switch to dark mode");
-      }
-    }
+    let saved = null;
+    try {
+      saved = localStorage.getItem("portfolio_theme");
+    } catch (e) { /* storage blocked */ }
 
-    const saved = localStorage.getItem("portfolio_theme");
-    applyTheme(saved === "dark" ? "dark" : "light");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyStoredTheme(saved ? (saved === "dark" ? "dark" : "light") : (prefersDark ? "dark" : "light"));
 
     btn.addEventListener("click", function () {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       const next = isDark ? "light" : "dark";
-      localStorage.setItem("portfolio_theme", next);
-      applyTheme(next);
+      try {
+        localStorage.setItem("portfolio_theme", next);
+      } catch (e) { /* storage blocked */ }
+      applyStoredTheme(next);
+    });
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === "portfolio_theme" && e.newValue) {
+        applyStoredTheme(e.newValue === "dark" ? "dark" : "light");
+      }
+    });
+  }
+
+  function initScrollSpy() {
+    const navLinks = Array.from(document.querySelectorAll('.desktop-nav a[href^="#"]'));
+    if (!navLinks.length || typeof IntersectionObserver === "undefined") return;
+
+    const sections = navLinks
+      .map(function (link) {
+        const id = link.getAttribute("href").slice(1);
+        const target = document.getElementById(id);
+        return target ? { link: link, target: target } : null;
+      })
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            sections.forEach(function (item) {
+              item.link.classList.toggle("is-active", item.target === entry.target);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sections.forEach(function (item) {
+      observer.observe(item.target);
     });
   }
 
@@ -63,13 +112,8 @@
       }
     }
 
-    openBtn.addEventListener("click", function () {
-      setDrawer(true);
-    });
-
-    closeBtn.addEventListener("click", function () {
-      setDrawer(false);
-    });
+    openBtn.addEventListener("click", function () { setDrawer(true); });
+    closeBtn.addEventListener("click", function () { setDrawer(false); });
 
     drawer.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
@@ -194,6 +238,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initHeaderScroll();
     initThemeToggle();
+    initScrollSpy();
     initMobileDrawer();
     initPracticeTabs();
     initExperienceFilter();

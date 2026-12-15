@@ -25,6 +25,21 @@
   <meta name="twitter:image" content="https://mayur.bhopal.dev/assets/hero.jpg" />
 
   <meta name="theme-color" content="#0b1220" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("portfolio_theme");
+        var dark = t ? t === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) {
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.querySelector('meta[name="color-scheme"]').content = "dark";
+        } else {
+          document.querySelector('meta[name="color-scheme"]').content = "light";
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="canonical" href="https://mayur.bhopal.dev/" />
@@ -37,7 +52,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="portfolio.css?v=20261215" />
+  <link rel="stylesheet" href="portfolio.css?v=20261215b" />
 
   <!-- Structured Data: Person -->
   <script type="application/ld+json">
@@ -248,8 +263,25 @@
           Enterprise Agentic AI, Google CCAI, and Gemini Enterprise (GECX) architect with 7+ years delivering production cloud solutions and developer ecosystems.
         </p>
         <div class="hero-actions">
-          <a href="#contact" class="btn-primary">Get in touch</a>
-          <a href="assets/Mayur_Rathi_CV.pdf" download="Mayur_Rathi_CV.pdf" class="btn-secondary">Download CV</a>
+          <a href="#contact" class="btn-primary">
+            <span>Get in touch</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="assets/Mayur_Rathi_CV.pdf" download="Mayur_Rathi_CV.pdf" class="btn-secondary">
+            <svg class="btn-download-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <g class="dl-arrow">
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </g>
+            </svg>
+            <span>Download CV (PDF)</span>
+          </a>
         </div>
       </div>
 
@@ -811,8 +843,8 @@
     </div>
   </footer>
 
-  <script src="blog/fetchPosts.js?v=20261215"></script>
-  <script src="script.js?v=20261215"></script>
+  <script src="blog/fetchPosts.js?v=20261215b"></script>
+  <script src="script.js?v=20261215b"></script>
 </body>
 
 </html>
