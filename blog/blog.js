@@ -61,20 +61,23 @@
     // ── Load Posts ──
     async function loadPosts() {
         try {
-            allPosts = await window.fetchAllBlogPosts('');
+            const rawPosts = await window.fetchAllBlogPosts('');
+            allPosts = (rawPosts || []).filter(p => p && p.slug !== 'test' && (p.title || '').toLowerCase() !== 'test');
 
-            // Initialize Fuse.js search
-            fuse = new Fuse(allPosts, {
-                keys: [
-                    { name: 'title', weight: 3 },
-                    { name: 'excerpt', weight: 2 },
-                    { name: 'tags', weight: 1 },
-                    { name: 'category', weight: 1 }
-                ],
-                threshold: 0.4,
-                includeScore: true,
-                ignoreLocation: true
-            });
+            // Initialize Fuse.js search if loaded
+            if (typeof Fuse !== 'undefined') {
+                fuse = new Fuse(allPosts, {
+                    keys: [
+                        { name: 'title', weight: 3 },
+                        { name: 'excerpt', weight: 2 },
+                        { name: 'tags', weight: 1 },
+                        { name: 'category', weight: 1 }
+                    ],
+                    threshold: 0.4,
+                    includeScore: true,
+                    ignoreLocation: true
+                });
+            }
 
             // Build category filters
             buildCategoryFilters();
@@ -133,20 +136,24 @@
 
             const link = post.isExternal ? post.slug : `post.html?slug=${post.slug}`;
             const target = post.isExternal ? 'target="_blank" rel="noopener"' : '';
+            const tagsList = Array.isArray(post.tags) ? post.tags : [];
+            const categoryLabel = post.category || 'Article';
+            const excerptText = post.excerpt || '';
+            const readTimeLabel = post.readTime || '';
 
             return `
         <a href="${link}" ${target} class="blog-card">
           ${coverHtml}
-          <span class="blog-card-category">${post.category}</span>
+          <span class="blog-card-category">${categoryLabel}</span>
           <h2>${post.title}</h2>
-          <p>${post.excerpt}</p>
+          <p>${excerptText}</p>
           <div class="blog-card-tags">
-            ${post.tags.map(t => `<span class="blog-card-tag">#${t}</span>`).join('')}
+            ${tagsList.map(t => `<span class="blog-card-tag">#${t}</span>`).join('')}
           </div>
           <div class="blog-card-footer">
             <span class="material-symbols-outlined">calendar_today</span>
             ${new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-            <span style="margin-left:auto;">${post.readTime}</span>
+            <span style="margin-left:auto;">${readTimeLabel}</span>
           </div>
         </a>
       `;
@@ -159,8 +166,17 @@
         let results = allPosts;
 
         // Apply search
-        if (query && fuse) {
-            results = fuse.search(query).map(r => r.item);
+        if (query) {
+            if (fuse) {
+                results = fuse.search(query).map(r => r.item);
+            } else {
+                const q = query.toLowerCase();
+                results = results.filter(p =>
+                    (p.title || '').toLowerCase().includes(q) ||
+                    (p.excerpt || '').toLowerCase().includes(q) ||
+                    (p.category || '').toLowerCase().includes(q)
+                );
+            }
         }
 
         // Apply category filter

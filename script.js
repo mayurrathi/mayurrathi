@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Mayur Rathi — Portfolio UI & Interactions
+   Mayur Rathi | Pure Static Portfolio Interactions
+   Zero external API integrations
    ========================================================================== */
 
 (function () {
@@ -10,11 +11,7 @@
     if (!header) return;
 
     function syncHeader() {
-      if (window.scrollY > 18) {
-        header.classList.add("is-scrolled");
-      } else {
-        header.classList.remove("is-scrolled");
-      }
+      header.classList.toggle("is-scrolled", window.scrollY > 18);
     }
 
     window.addEventListener("scroll", syncHeader, { passive: true });
@@ -23,17 +20,14 @@
 
   function initThemeToggle() {
     const btn = document.getElementById("theme-toggle");
-    const icon = document.getElementById("theme-icon");
-    if (!btn || !icon) return;
+    if (!btn) return;
 
     function applyTheme(theme) {
       if (theme === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
-        icon.textContent = "light_mode";
         btn.setAttribute("aria-label", "Switch to light mode");
       } else {
         document.documentElement.removeAttribute("data-theme");
-        icon.textContent = "dark_mode";
         btn.setAttribute("aria-label", "Switch to dark mode");
       }
     }
@@ -42,8 +36,8 @@
     applyTheme(saved === "dark" ? "dark" : "light");
 
     btn.addEventListener("click", function () {
-      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const next = current === "dark" ? "light" : "dark";
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
       localStorage.setItem("portfolio_theme", next);
       applyTheme(next);
     });
@@ -91,44 +85,36 @@
     });
   }
 
-  function initWorkbenchTabs() {
-    const modeBtns = document.querySelectorAll("[data-workbench-mode]");
-    const panels = document.querySelectorAll("[data-workbench-panel]");
-    const heroCta = document.getElementById("hero-agent-cta");
-    const chatInput = document.getElementById("chat-input");
+  function initPracticeTabs() {
+    const tabBtns = document.querySelectorAll("[data-practice-tab]");
+    const panels = document.querySelectorAll("[data-practice-panel]");
+    const jumpLinks = document.querySelectorAll("[data-open-practice]");
 
-    if (!modeBtns.length || !panels.length) return;
+    if (!tabBtns.length || !panels.length) return;
 
-    function setMode(targetMode) {
-      modeBtns.forEach(function (btn) {
-        btn.setAttribute("aria-selected", btn.getAttribute("data-workbench-mode") === targetMode ? "true" : "false");
+    function activateTab(key) {
+      tabBtns.forEach(function (btn) {
+        btn.setAttribute("aria-selected", btn.getAttribute("data-practice-tab") === key ? "true" : "false");
       });
       panels.forEach(function (panel) {
-        panel.classList.toggle("is-active", panel.getAttribute("data-workbench-panel") === targetMode);
+        panel.classList.toggle("is-active", panel.getAttribute("data-practice-panel") === key);
       });
     }
 
-    modeBtns.forEach(function (btn) {
+    tabBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setMode(btn.getAttribute("data-workbench-mode"));
+        activateTab(btn.getAttribute("data-practice-tab"));
       });
     });
 
-    if (heroCta) {
-      heroCta.addEventListener("click", function (e) {
-        e.preventDefault();
-        setMode("concierge");
-        const stage = document.getElementById("agent-studio");
-        if (stage) {
-          stage.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        if (chatInput) {
-          setTimeout(function () {
-            chatInput.focus();
-          }, 260);
+    jumpLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        const key = link.getAttribute("data-open-practice");
+        if (key) {
+          activateTab(key);
         }
       });
-    }
+    });
   }
 
   function initExperienceFilter() {
@@ -199,7 +185,7 @@
         grid.appendChild(anchor);
       });
     } catch (err) {
-      // Keep graceful static fallback items if blog feed fails offline
+      // Static fallback cards remain visible if local JSON fetch is unavailable
     }
   }
 
@@ -207,7 +193,7 @@
     initHeaderScroll();
     initThemeToggle();
     initMobileDrawer();
-    initWorkbenchTabs();
+    initPracticeTabs();
     initExperienceFilter();
     initBlogPreviews();
   });
