@@ -27,12 +27,12 @@
         if (theme === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
           if (meta) meta.setAttribute("content", "dark");
-          if (themeColor) themeColor.setAttribute("content", "#06110e");
+          if (themeColor) themeColor.setAttribute("content", "#11131a");
           themeBtn.setAttribute("aria-label", "Switch to light mode");
         } else {
           document.documentElement.removeAttribute("data-theme");
           if (meta) meta.setAttribute("content", "light");
-          if (themeColor) themeColor.setAttribute("content", "#eff2f0");
+          if (themeColor) themeColor.setAttribute("content", "#faf8ff");
           themeBtn.setAttribute("aria-label", "Switch to dark mode");
         }
       };
@@ -78,6 +78,11 @@
 
       openBtn.addEventListener("click", function () { setDrawer(true); });
       closeBtn.addEventListener("click", function () { setDrawer(false); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          setDrawer(false);
+        }
+      });
       drawer.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
           drawer.classList.remove("is-open");

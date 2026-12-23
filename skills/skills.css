@@ -7,15 +7,15 @@
   padding-top: clamp(5.5rem, 7vw, 6.75rem);
   padding-bottom: 2.25rem;
   background:
-    radial-gradient(880px 380px at 80% -40px, rgba(11, 110, 82, 0.11), transparent 72%),
+    radial-gradient(880px 380px at 80% -40px, rgba(11, 87, 208, 0.11), transparent 72%),
     linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-page) 68%);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 html[data-theme="dark"] .skills-hero {
   background:
-    radial-gradient(880px 380px at 80% -40px, rgba(52, 211, 153, 0.14), transparent 72%),
-    linear-gradient(180deg, #081813 0%, var(--bg-page) 70%);
+    radial-gradient(880px 380px at 80% -40px, rgba(178, 197, 255, 0.14), transparent 72%),
+    linear-gradient(180deg, #191c26 0%, var(--bg-page) 70%);
 }
 
 .skills-hero-grid {
@@ -380,3 +380,8 @@ html[data-theme="dark"] .skills-hero {
     transition: none;
   }
 }
+
+.skill-card { background: var(--bg-surface); border-color: transparent; }
+.skill-card-title, .skills-count, .skill-card-category { font-family: var(--font-code); }
+.skills-controls :is(input,select,button), .skill-copy-btn { border-radius: 999px; }
+.skills-page-title { font-weight: 550; text-wrap: balance; }

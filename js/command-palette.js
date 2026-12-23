@@ -100,11 +100,11 @@
                     if (next === 'dark') {
                         document.documentElement.setAttribute('data-theme', 'dark');
                         if (meta) meta.setAttribute('content', 'dark');
-                        if (themeColor) themeColor.setAttribute('content', '#06110e');
+                        if (themeColor) themeColor.setAttribute('content', '#11131a');
                     } else {
                         document.documentElement.removeAttribute('data-theme');
                         if (meta) meta.setAttribute('content', 'light');
-                        if (themeColor) themeColor.setAttribute('content', '#eff2f0');
+                        if (themeColor) themeColor.setAttribute('content', '#faf8ff');
                     }
                     dialog.close();
                 }
@@ -239,7 +239,11 @@
                 <span class="cmd-item-sub">${escapeHtml(item.subtitle || '')}</span>
             `;
             btn.addEventListener('click', () => runItem(idx));
-            btn.addEventListener('mouseenter', () => setActive(idx));
+            btn.addEventListener('pointermove', (event) => {
+                if (event.pointerType === 'mouse' && idx !== activeIndex && (event.movementX || event.movementY)) {
+                    setActive(idx);
+                }
+            });
             fragments.appendChild(btn);
         });
 
@@ -277,7 +281,7 @@
             <div class="cmd-shell">
                 <div class="cmd-input-row">
                     <svg class="icon cmd-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    <input type="search" class="cmd-input" id="cmd-input" placeholder="Search skills, articles, pages, or actions..." autocomplete="off" aria-label="Search command palette" />
+                    <input type="search" class="cmd-input" id="cmd-input" placeholder="Search the site…" autocomplete="off" aria-label="Search command palette" />
                     <form method="dialog"><button type="submit" class="cmd-close" id="cmd-close" aria-label="Close search">Esc</button></form>
                 </div>
                 <div class="cmd-results" id="cmd-results" role="listbox" aria-label="Results"></div>

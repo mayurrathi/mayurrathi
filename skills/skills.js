@@ -127,12 +127,12 @@
                 if (theme === 'dark') {
                     document.documentElement.setAttribute('data-theme', 'dark');
                     if (meta) meta.setAttribute('content', 'dark');
-                    if (themeColor) themeColor.setAttribute('content', '#06110e');
+                    if (themeColor) themeColor.setAttribute('content', '#11131a');
                     themeBtn.setAttribute('aria-label', 'Switch to light mode');
                 } else {
                     document.documentElement.removeAttribute('data-theme');
                     if (meta) meta.setAttribute('content', 'light');
-                    if (themeColor) themeColor.setAttribute('content', '#eff2f0');
+                    if (themeColor) themeColor.setAttribute('content', '#faf8ff');
                     themeBtn.setAttribute('aria-label', 'Switch to dark mode');
                 }
             };
