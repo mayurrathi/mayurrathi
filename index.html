@@ -25,7 +25,7 @@
     content="Architecting production Google CCAI, Gemini Enterprise (GECX), and multi-agent ADK systems while scaling developer ecosystems globally." />
   <meta name="twitter:image" content="https://mayur.bhopal.dev/assets/hero.jpg" />
 
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#eff2f0" />
   <meta name="color-scheme" content="light dark" />
   <script>
     (function () {
@@ -35,25 +35,28 @@
         if (dark) {
           document.documentElement.setAttribute("data-theme", "dark");
           document.querySelector('meta[name="color-scheme"]').content = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#06110e";
         } else {
           document.querySelector('meta[name="color-scheme"]').content = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#eff2f0";
         }
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261223b" />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=20261223b" />
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=20261223b" />
   <link rel="canonical" href="https://mayur.bhopal.dev/" />
   <meta name="last-modified" content="2026-12-23" />
 
-  <!-- Fonts: Strict 2-family pairing (Space Grotesk + Plus Jakarta Sans) -->
+  <!-- Fonts: Strict 2-family pairing (Syne + DM Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="portfolio.css?v=20261223" />
+  <link rel="stylesheet" href="portfolio.css?v=20261223b" />
 
   <!-- Structured Data: Person -->
   <script type="application/ld+json">
@@ -117,7 +120,8 @@
       "sameAs": [
         "https://github.com/mayurrathi",
         "https://linkedin.com/in/mayurrathi26",
-        "https://twitter.com/mayur_lyf",
+        "https://x.com/mayur_lyf",
+        "https://x.com/techunfiltered",
         "https://www.instagram.com/mayur_lyf/",
         "https://www.threads.net/@mayur_lyf",
         "https://www.youtube.com/@Mayur_LYF",
@@ -194,7 +198,17 @@
   <!-- Single-Line Header -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand-wordmark">Mayur Rathi</a>
+      <a href="#top" class="brand-wordmark">
+        <svg class="brand-mark-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#071410" stroke="#34d399" stroke-opacity="0.35" stroke-width="2.5"/>
+          <path d="M16 42L27 25L38 35L48 19" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="42" r="5" fill="#ecf4f1"/>
+          <circle cx="27" cy="25" r="4.5" fill="#34d399"/>
+          <circle cx="38" cy="35" r="4.5" fill="#ecf4f1"/>
+          <circle cx="48" cy="19" r="5.5" fill="#34d399"/>
+        </svg>
+        <span>Mayur Rathi</span>
+      </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#about">About</a>
@@ -244,7 +258,17 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-top">
-      <a href="#top" class="brand-wordmark">Mayur Rathi</a>
+      <a href="#top" class="brand-wordmark">
+        <svg class="brand-mark-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#071410" stroke="#34d399" stroke-opacity="0.35" stroke-width="2.5"/>
+          <path d="M16 42L27 25L38 35L48 19" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="42" r="5" fill="#ecf4f1"/>
+          <circle cx="27" cy="25" r="4.5" fill="#34d399"/>
+          <circle cx="38" cy="35" r="4.5" fill="#ecf4f1"/>
+          <circle cx="48" cy="19" r="5.5" fill="#34d399"/>
+        </svg>
+        <span>Mayur Rathi</span>
+      </a>
       <button type="button" class="icon-btn" id="mobile-drawer-close" aria-label="Close menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" aria-hidden="true">
@@ -271,9 +295,9 @@
     <!-- Hero + Executive Feature -->
     <section class="hero-section">
       <div class="hero-header">
-        <h1 class="hero-title">Mayur Rathi</h1>
+        <h1 class="hero-title">Enterprise agentic AI, built to ship.</h1>
         <p class="hero-summary">
-          Enterprise Agentic AI, Google CCAI, and Gemini Enterprise (GECX) architect with 7+ years delivering production cloud solutions and developer ecosystems.
+          Mayur Rathi is a Senior Conversation Bot Engineer and AI Community Architect delivering Google CCAI, Gemini Enterprise (GECX), and 51 open-source agent skills.
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn-primary">
@@ -349,6 +373,23 @@
             <button type="button" class="segment-btn" role="tab" aria-selected="false"
               data-practice-tab="presales">Pre-Sales &amp; Enablement</button>
           </div>
+        </div>
+
+        <div class="arch-pipeline" aria-label="Architecture routing layers">
+          <div class="arch-pipeline-track">
+            <span class="arch-node is-highlighted" data-stage="channel">Channel</span>
+            <span class="arch-connector" aria-hidden="true">→</span>
+            <span class="arch-node is-highlighted" data-stage="orchestrator">Orchestrator</span>
+            <span class="arch-connector" aria-hidden="true">→</span>
+            <span class="arch-node is-highlighted" data-stage="reasoning">Reasoning</span>
+            <span class="arch-connector" aria-hidden="true">→</span>
+            <span class="arch-node is-highlighted" data-stage="fulfillment">Fulfillment</span>
+            <span class="arch-connector" aria-hidden="true">→</span>
+            <span class="arch-node is-highlighted" data-stage="telemetry">Telemetry</span>
+          </div>
+          <p class="arch-pipeline-caption" id="arch-pipeline-caption">
+            Full-stack Gemini Enterprise (GECX): multilingual voice/chat, CX Agent Studio orchestration, Vertex AI Search grounding, live CRM fulfillment, and Insights CX telemetry.
+          </p>
         </div>
 
         <div class="practice-panels">
@@ -847,9 +888,13 @@
               <span class="contact-link-label">GitHub</span>
               <span class="contact-link-val">github.com/mayurrathi</span>
             </a>
-            <a href="https://twitter.com/mayur_lyf" target="_blank" rel="noopener" class="contact-link-item">
+            <a href="https://x.com/mayur_lyf" target="_blank" rel="noopener" class="contact-link-item">
               <span class="contact-link-label">X / Twitter</span>
               <span class="contact-link-val">@mayur_lyf</span>
+            </a>
+            <a href="https://x.com/techunfiltered" target="_blank" rel="noopener" class="contact-link-item">
+              <span class="contact-link-label">X · TechUnfiltered</span>
+              <span class="contact-link-val">@techunfiltered</span>
             </a>
             <a href="https://www.threads.net/@mayur_lyf" target="_blank" rel="noopener" class="contact-link-item">
               <span class="contact-link-label">Threads</span>
@@ -884,9 +929,9 @@
     </div>
   </footer>
 
-  <script src="blog/fetchPosts.js?v=20261223"></script>
-  <script src="script.js?v=20261223"></script>
-  <script src="js/command-palette.js?v=20261223"></script>
+  <script src="blog/fetchPosts.js?v=20261223b"></script>
+  <script src="script.js?v=20261223b"></script>
+  <script src="js/command-palette.js?v=20261223b"></script>
 </body>
 
 </html>

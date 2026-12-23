@@ -122,14 +122,17 @@
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn) {
             const meta = document.querySelector('meta[name="color-scheme"]');
+            const themeColor = document.querySelector('meta[name="theme-color"]');
             const applyTheme = (theme) => {
                 if (theme === 'dark') {
                     document.documentElement.setAttribute('data-theme', 'dark');
                     if (meta) meta.setAttribute('content', 'dark');
+                    if (themeColor) themeColor.setAttribute('content', '#06110e');
                     themeBtn.setAttribute('aria-label', 'Switch to light mode');
                 } else {
                     document.documentElement.removeAttribute('data-theme');
                     if (meta) meta.setAttribute('content', 'light');
+                    if (themeColor) themeColor.setAttribute('content', '#eff2f0');
                     themeBtn.setAttribute('aria-label', 'Switch to dark mode');
                 }
             };

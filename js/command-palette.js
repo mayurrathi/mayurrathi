@@ -96,12 +96,15 @@
                     const next = isDark ? 'light' : 'dark';
                     try { localStorage.setItem('portfolio_theme', next); } catch { /* ignore */ }
                     const meta = document.querySelector('meta[name="color-scheme"]');
+                    const themeColor = document.querySelector('meta[name="theme-color"]');
                     if (next === 'dark') {
                         document.documentElement.setAttribute('data-theme', 'dark');
                         if (meta) meta.setAttribute('content', 'dark');
+                        if (themeColor) themeColor.setAttribute('content', '#06110e');
                     } else {
                         document.documentElement.removeAttribute('data-theme');
                         if (meta) meta.setAttribute('content', 'light');
+                        if (themeColor) themeColor.setAttribute('content', '#eff2f0');
                     }
                     dialog.close();
                 }

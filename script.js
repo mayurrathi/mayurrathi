@@ -22,14 +22,17 @@
 
   function applyStoredTheme(theme) {
     const meta = document.querySelector('meta[name="color-scheme"]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
     const btn = document.getElementById("theme-toggle");
     if (theme === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
       if (meta) meta.setAttribute("content", "dark");
+      if (themeColor) themeColor.setAttribute("content", "#06110e");
       if (btn) btn.setAttribute("aria-label", "Switch to light mode");
     } else {
       document.documentElement.removeAttribute("data-theme");
       if (meta) meta.setAttribute("content", "light");
+      if (themeColor) themeColor.setAttribute("content", "#eff2f0");
       if (btn) btn.setAttribute("aria-label", "Switch to dark mode");
     }
   }
@@ -153,6 +156,27 @@
 
     if (!tabBtns.length || !panels.length) return;
 
+    const pipelineNodes = document.querySelectorAll("[data-stage]");
+    const pipelineCaption = document.getElementById("arch-pipeline-caption");
+    const stageConfig = {
+      gecx: {
+        stages: ["channel", "orchestrator", "reasoning", "fulfillment", "telemetry"],
+        caption: "Full-stack Gemini Enterprise (GECX): multilingual voice/chat, CX Agent Studio orchestration, Vertex AI Search grounding, live CRM fulfillment, and Insights CX telemetry."
+      },
+      ccai: {
+        stages: ["channel", "orchestrator", "fulfillment", "telemetry"],
+        caption: "High-volume Google CCAI voice: SIP/telephony ingestion, deterministic Dialogflow CX flows, Python cloud webhooks, and 95% containment monitoring."
+      },
+      adk: {
+        stages: ["orchestrator", "reasoning", "fulfillment"],
+        caption: "Multi-agent Google ADK: planner-specialist orchestration, tool-calling reasoning loops, and grounded API execution."
+      },
+      presales: {
+        stages: ["channel", "reasoning", "telemetry"],
+        caption: "Executive advisory & enablement: rapid discovery framing, ROI architecture blueprints, and measurable adoption telemetry."
+      }
+    };
+
     function activateTab(key) {
       tabBtns.forEach(function (btn) {
         btn.setAttribute("aria-selected", btn.getAttribute("data-practice-tab") === key ? "true" : "false");
@@ -160,6 +184,13 @@
       panels.forEach(function (panel) {
         panel.classList.toggle("is-active", panel.getAttribute("data-practice-panel") === key);
       });
+      const cfg = stageConfig[key] || stageConfig.gecx;
+      pipelineNodes.forEach(function (node) {
+        node.classList.toggle("is-highlighted", cfg.stages.indexOf(node.getAttribute("data-stage")) !== -1);
+      });
+      if (pipelineCaption) {
+        pipelineCaption.textContent = cfg.caption;
+      }
     }
 
     tabBtns.forEach(function (btn) {

@@ -7,15 +7,15 @@
   padding-top: clamp(5.5rem, 7vw, 6.75rem);
   padding-bottom: 2.25rem;
   background:
-    radial-gradient(880px 380px at 50% -60px, rgba(26, 86, 219, 0.1), transparent 72%),
+    radial-gradient(880px 380px at 80% -40px, rgba(11, 110, 82, 0.11), transparent 72%),
     linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-page) 68%);
   border-bottom: 1px solid var(--border-hairline);
 }
 
 html[data-theme="dark"] .skills-hero {
   background:
-    radial-gradient(880px 380px at 50% -60px, rgba(59, 130, 246, 0.18), transparent 72%),
-    linear-gradient(180deg, #0b1324 0%, var(--bg-page) 70%);
+    radial-gradient(880px 380px at 80% -40px, rgba(52, 211, 153, 0.14), transparent 72%),
+    linear-gradient(180deg, #081813 0%, var(--bg-page) 70%);
 }
 
 .skills-hero-grid {
