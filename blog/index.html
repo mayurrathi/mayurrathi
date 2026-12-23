@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Writing &amp; Notes | Mayur Rathi</title>
   <meta name="description"
     content="Articles, tutorials, and LinkedIn writing by Mayur Rathi on Agentic AI, Google CCAI, cloud certifications, and developer communities." />
@@ -23,8 +24,8 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="../portfolio.css?v=20261215b" />
-  <link rel="stylesheet" href="blog.css?v=20261215b" />
+  <link rel="stylesheet" href="../portfolio.css?v=20261223" />
+  <link rel="stylesheet" href="blog.css?v=20261223" />
 
   <meta name="color-scheme" content="light dark" />
   <script>
@@ -59,7 +60,7 @@
   </script>
 </head>
 
-<body>
+<body data-root=".." data-page="blog-index">
   <!-- Single-Line Header -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
@@ -67,6 +68,7 @@
 
       <nav class="desktop-nav" aria-label="Blog navigation">
         <a href="../">Portfolio</a>
+        <a href="../skills/">Agent Skills</a>
         <a href="./" aria-current="page">Writing</a>
         <a href="https://www.linkedin.com/in/mayurrathi26/recent-activity/all/" target="_blank" rel="noopener">LinkedIn Activity</a>
         <a href="feed.xml">RSS</a>
@@ -109,6 +111,7 @@
     </div>
     <nav class="mobile-drawer-links" aria-label="Mobile navigation">
       <a href="../">Portfolio</a>
+      <a href="../skills/">Agent Skills</a>
       <a href="./">Writing</a>
       <a href="https://www.linkedin.com/in/mayurrathi26/recent-activity/all/" target="_blank" rel="noopener">LinkedIn Activity</a>
       <a href="feed.xml">RSS Feed</a>
@@ -175,9 +178,13 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
-  <script src="fetchPosts.js?v=20261215b"></script>
-  <script src="blog.js?v=20261215b"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"
+    integrity="sha384-PCSoOZTpbkikBEtd/+uV3WNdc676i9KUf01KOA8CnJotvlx8rRrETbDuwdjqTYvt"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script src="fetchPosts.js?v=20261223"></script>
+  <script src="blog.js?v=20261223"></script>
+  <script src="../js/command-palette.js?v=20261223"></script>
 </body>
 
 </html>

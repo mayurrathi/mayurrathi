@@ -133,13 +133,13 @@
     if (!grid || !noResults) return;
 
     if (!posts.length) {
-      grid.innerHTML = "";
+      grid.replaceChildren();
       noResults.hidden = false;
       return;
     }
 
     noResults.hidden = true;
-    grid.innerHTML = "";
+    grid.replaceChildren();
 
     posts.forEach(function (post) {
       const hasEmbed = post.embedUrl && post.embedUrl.indexOf("https://www.linkedin.com/embed/") === 0;

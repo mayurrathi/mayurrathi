@@ -1,0 +1,32 @@
+# Mayur Rathi (mayur.bhopal.dev)
+
+> Senior Conversation Bot Engineer, Conversational AI Solutions Architect, and AI Community Engineer based in Pune, India. 7+ years delivering enterprise Google CCAI, Gemini Enterprise (GECX), Dialogflow CX, and multi-agent Google ADK systems alongside global developer ecosystems.
+
+## Key Pages
+
+- [Portfolio Homepage](https://mayur.bhopal.dev/): Enterprise Agentic AI, Google CCAI & GECX workbench, experience, deployments, speaking, and contact links.
+- [Awesome Agent Skills v2.0 Directory](https://mayur.bhopal.dev/skills/): Searchable, filterable directory of 51 zero-bloat AI agent super-skills consolidated from 966 for Claude Code, Antigravity, Cursor, and Codex.
+- [Writing & Playbooks](https://mayur.bhopal.dev/blog/): Articles on architecting GECX/CCAI/ADK systems, building developer communities from zero, GenAI hackathons, and cloud certification growth.
+- [CV (PDF)](https://mayur.bhopal.dev/assets/Mayur_Rathi_CV.pdf): Direct downloadable resume PDF.
+- [RSS Feed](https://mayur.bhopal.dev/blog/feed.xml): Syndication feed for published articles.
+
+## Open-Source Agent Skills
+
+- **Awesome Agent Skills v2.0** ([GitHub](https://github.com/mayurrathi/awesome-agent-skills) | [Web Directory](https://mayur.bhopal.dev/skills/)): 51 curated flagship super-skills across 8 categories and 8 preset packs (`core`, `ai`, `frontend`, `backend`, `quality`, `devops`, `security`, `growth`). Quick install: `npx skills add mayurrathi/awesome-agent-skills`.
+- **v1.0 Archive**: 966 legacy skills preserved at `https://github.com/mayurrathi/awesome-agent-skills/tree/v1.0-archive/skills`.
+- **Video Reels & Shorts Skills** ([GitHub](https://github.com/mayurrathi/video-reels-shorts-skills)): 14 production skills for Instagram Reels, YouTube Shorts, TikTok, FFmpeg pipelines, HyperFrames motion graphics, and EBU video QA.
+- **AI Stock Market Intelligence Dashboard** ([GitHub](https://github.com/mayurrathi/stock-market-dashboard)): Real-time NSE & BSE analytics dashboard.
+
+## Enterprise & Community Highlights
+
+- **Quantiphi Analytics**: Senior Conversation Bot Engineer / AI Community Engineer delivering enterprise Google CCAI, Gemini Enterprise (GECX), and multi-agent ADK deployments (including Rogers Canada, Macy's USA, and 20M-subscriber telecom automation).
+- **Capgemini Technology Services**: Senior Certification & Community Program Manager (300% YoY cloud certification growth, 1,100+ participant GenAI hackathon, 3,000+ internal community).
+- **Tudip Technologies (Google Cloud EDU Lead)**: National Cloud Challenge across APAC (36,000+ enrollments, 80+ institutions).
+- **GDG Cloud Bhopal**: Community Lead (21 to 2,400+ members, 600+ attendee conference).
+
+## Contact
+
+- Email: mayurrathicloud@gmail.com
+- GitHub: https://github.com/mayurrathi
+- LinkedIn: https://linkedin.com/in/mayurrathi26
+- X / Twitter: https://twitter.com/mayur_lyf

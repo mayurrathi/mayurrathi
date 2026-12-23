@@ -1,0 +1,1003 @@
+{
+  "version": "2.0.0",
+  "totalSkills": 51,
+  "legacyCount": 966,
+  "repoUrl": "https://github.com/mayurrathi/awesome-agent-skills",
+  "archiveUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/v1.0-archive/skills",
+  "migrationUrl": "https://github.com/mayurrathi/awesome-agent-skills/blob/main/MIGRATION.md",
+  "quickInstallCmd": "npx skills add mayurrathi/awesome-agent-skills",
+  "routerInstallCmd": "npx skills add mayurrathi/awesome-agent-skills --skill skill-router",
+  "companionRepo": {
+    "name": "Video Reels & Shorts Skills",
+    "slug": "mayurrathi/video-reels-shorts-skills",
+    "url": "https://github.com/mayurrathi/video-reels-shorts-skills",
+    "count": 14,
+    "description": "Companion creator repository with 14 production skills for Instagram Reels, YouTube Shorts, TikTok, FFmpeg pipelines, HyperFrames motion graphics, and EBU video QA."
+  },
+  "packs": [
+    {
+      "id": "core",
+      "name": "Core",
+      "count": 10,
+      "bestFor": "Daily drivers: skill-router, find-skills, grill-me, writing-plans, ponytail, test-driven-development, systematic-debugging, code-review-and-refactoring, security-audit-and-owasp, humanizer",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack core --agent claude",
+      "skills": [
+        "skill-router",
+        "find-skills",
+        "grill-me",
+        "writing-plans",
+        "ponytail",
+        "test-driven-development",
+        "systematic-debugging",
+        "code-review-and-refactoring",
+        "security-audit-and-owasp",
+        "humanizer"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "count": 16,
+      "bestFor": "Meta workflows + MCP, multi-agent systems, RAG, evals, data/ML, agent-browser",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack ai --agent claude",
+      "skills": [
+        "skill-router",
+        "find-skills",
+        "skill-creator",
+        "skill-security-audit",
+        "grill-me",
+        "writing-plans",
+        "ralph-loop",
+        "ponytail",
+        "ai-ready-repo",
+        "prompt-engineering",
+        "mcp-server-builder",
+        "ai-agent-architecture",
+        "rag-and-llm-apps",
+        "ai-evals-and-observability",
+        "data-engineering-and-ml",
+        "agent-browser"
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend",
+      "count": 8,
+      "bestFor": "UI design systems, anti-slop taste, React/Next.js, PWAs, mobile/Apple HIG, Angular/Vue, WordPress",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack frontend --agent claude",
+      "skills": [
+        "skill-router",
+        "frontend-design",
+        "design-taste-frontend",
+        "react-nextjs-best-practices",
+        "pwa-and-web-performance",
+        "mobile-and-apple-hig",
+        "angular-and-vue-frontend",
+        "wordpress-and-cms"
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend",
+      "count": 8,
+      "bestFor": "Architecture, domain modeling, APIs, FastAPI, TypeScript/Node, Go/Rust/JVM, Postgres & Supabase",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack backend --agent claude",
+      "skills": [
+        "skill-router",
+        "system-architecture",
+        "domain-modeling",
+        "api-design-and-docs",
+        "python-fastapi-pro",
+        "typescript-node-pro",
+        "systems-languages-pro",
+        "databases-and-supabase"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "Quality",
+      "count": 6,
+      "bestFor": "TDD, root-cause debugging, Playwright E2E, PR reviews, Git worktrees",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack quality --agent claude",
+      "skills": [
+        "skill-router",
+        "test-driven-development",
+        "systematic-debugging",
+        "playwright-e2e-testing",
+        "code-review-and-refactoring",
+        "git-and-pr-workflows"
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "count": 6,
+      "bestFor": "CI/CD, Docker/K8s, Terraform, AWS/Azure/GCP, Linux/Bash/SRE",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack devops --agent claude",
+      "skills": [
+        "skill-router",
+        "cicd-and-deployment",
+        "docker-and-kubernetes",
+        "terraform-and-iac",
+        "cloud-aws-azure-gcp",
+        "linux-bash-and-sre"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "count": 5,
+      "bestFor": "Skill supply-chain audit, OWASP/SAST, cloud IAM/secrets, STRIDE threat modeling",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack security --agent claude",
+      "skills": [
+        "skill-router",
+        "skill-security-audit",
+        "security-audit-and-owasp",
+        "cloud-and-infra-security",
+        "threat-modeling-and-pentest"
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "count": 9,
+      "bestFor": "SEO/GEO, CRO copywriting, LinkedIn/X/Threads, humanizer, growth loops, strategy, SaaS automation, docs/decks",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack growth --agent claude",
+      "skills": [
+        "skill-router",
+        "seo-and-geo-dominance",
+        "conversion-copywriting-and-cro",
+        "linkedin-and-social-growth",
+        "humanizer",
+        "growth-and-retention-loops",
+        "startup-and-product-strategy",
+        "workflow-and-saas-automation",
+        "docs-decks-and-media"
+      ]
+    },
+    {
+      "id": "all",
+      "name": "All",
+      "count": 51,
+      "bestFor": "Full v2.0 flagship library",
+      "installCmd": "curl -fsSL https://raw.githubusercontent.com/mayurrathi/awesome-agent-skills/main/install.sh | bash -s -- --pack all --agent claude",
+      "skills": [
+        "skill-router",
+        "find-skills",
+        "skill-creator",
+        "skill-security-audit",
+        "grill-me",
+        "writing-plans",
+        "ralph-loop",
+        "ponytail",
+        "ai-ready-repo",
+        "prompt-engineering",
+        "mcp-server-builder",
+        "ai-agent-architecture",
+        "rag-and-llm-apps",
+        "ai-evals-and-observability",
+        "data-engineering-and-ml",
+        "agent-browser",
+        "frontend-design",
+        "design-taste-frontend",
+        "react-nextjs-best-practices",
+        "pwa-and-web-performance",
+        "mobile-and-apple-hig",
+        "angular-and-vue-frontend",
+        "wordpress-and-cms",
+        "system-architecture",
+        "domain-modeling",
+        "api-design-and-docs",
+        "python-fastapi-pro",
+        "typescript-node-pro",
+        "systems-languages-pro",
+        "databases-and-supabase",
+        "test-driven-development",
+        "systematic-debugging",
+        "playwright-e2e-testing",
+        "code-review-and-refactoring",
+        "git-and-pr-workflows",
+        "cicd-and-deployment",
+        "docker-and-kubernetes",
+        "terraform-and-iac",
+        "cloud-aws-azure-gcp",
+        "linux-bash-and-sre",
+        "security-audit-and-owasp",
+        "cloud-and-infra-security",
+        "threat-modeling-and-pentest",
+        "seo-and-geo-dominance",
+        "conversion-copywriting-and-cro",
+        "linkedin-and-social-growth",
+        "humanizer",
+        "growth-and-retention-loops",
+        "startup-and-product-strategy",
+        "workflow-and-saas-automation",
+        "docs-decks-and-media"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "meta-and-agent-workflows",
+      "name": "Meta & Agent Workflows",
+      "order": 1,
+      "count": 10
+    },
+    {
+      "id": "ai-engineering-llm-and-mcp",
+      "name": "AI Engineering, LLM & MCP",
+      "order": 2,
+      "count": 6
+    },
+    {
+      "id": "frontend-design-and-mobile",
+      "name": "Frontend, Design & Mobile",
+      "order": 3,
+      "count": 7
+    },
+    {
+      "id": "backend-apis-and-databases",
+      "name": "Backend, APIs & Databases",
+      "order": 4,
+      "count": 7
+    },
+    {
+      "id": "testing-debugging-and-code-quality",
+      "name": "Testing, Debugging & Code Quality",
+      "order": 5,
+      "count": 5
+    },
+    {
+      "id": "cloud-devops-and-infrastructure",
+      "name": "Cloud, DevOps & Infrastructure",
+      "order": 6,
+      "count": 5
+    },
+    {
+      "id": "security-and-appsec",
+      "name": "Security & AppSec",
+      "order": 7,
+      "count": 3
+    },
+    {
+      "id": "growth-marketing-content-and-operations",
+      "name": "Growth, Marketing, Content & Operations",
+      "order": 8,
+      "count": 8
+    }
+  ],
+  "skills": [
+    {
+      "slug": "skill-router",
+      "name": "Skill Router",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Master router mapping any request to the best 1–2 skills without bloating context",
+      "description": "Master router that maps any user request to the best 1–2 super-skills from the 51-skill Awesome Agent Skills v2.0 library without bloating context.",
+      "packs": [
+        "core",
+        "ai",
+        "frontend",
+        "backend",
+        "quality",
+        "devops",
+        "security",
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill skill-router",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/skill-router"
+    },
+    {
+      "slug": "find-skills",
+      "name": "Find Skills",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Discover, vet & install agent skills via npx skills find / add",
+      "description": "Discovers and installs specialized AI agent skills from the open skills.sh ecosystem via npx skills find and npx skills add.",
+      "packs": [
+        "core",
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill find-skills",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/find-skills"
+    },
+    {
+      "slug": "skill-creator",
+      "name": "Skill Creator",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Author, compress & validate lean SKILL.md skills",
+      "description": "Authors, structures, compresses, and validates lean SKILL.md agent skills that trigger reliably with progressive disclosure.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill skill-creator",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/skill-creator"
+    },
+    {
+      "slug": "skill-security-audit",
+      "name": "Skill Security Audit",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Supply-chain audit checklist for third-party skills & scripts",
+      "description": "Supply-chain security audit checklist for inspecting third-party SKILL.md folders, bundled scripts, and dependencies before installing.",
+      "packs": [
+        "ai",
+        "security"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill skill-security-audit",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/skill-security-audit"
+    },
+    {
+      "slug": "grill-me",
+      "name": "Grill Me",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Decision-tree requirement & plan interrogation before coding",
+      "description": "Stress-tests plans, specs, and architecture through relentless decision-tree questioning before writing any code.",
+      "packs": [
+        "core",
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill grill-me",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/grill-me"
+    },
+    {
+      "slug": "writing-plans",
+      "name": "Writing Plans",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Phased Plan-Act-Verify specs with explicit file scopes & checks",
+      "description": "Converts specs and goals into phased Plan-Act-Verify implementation plans with explicit file scopes, risks, and verification commands.",
+      "packs": [
+        "core",
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill writing-plans",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/writing-plans"
+    },
+    {
+      "slug": "ralph-loop",
+      "name": "Ralph Loop",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Autonomous iterative PRD/story loop (build → verify → commit)",
+      "description": "Runs an autonomous iterative PRD or task-list loop where the agent implements one story, verifies with tests, commits, and continues cleanly.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill ralph-loop",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/ralph-loop"
+    },
+    {
+      "slug": "ponytail",
+      "name": "Ponytail",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "Minimalist senior-dev restraint (least, cleanest code)",
+      "description": "Minimalist senior-engineer restraint that writes the least, cleanest code necessary without sacrificing tests, correctness, or security.",
+      "packs": [
+        "core",
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill ponytail",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/ponytail"
+    },
+    {
+      "slug": "ai-ready-repo",
+      "name": "AI Ready Repo",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "AGENTS.md, CLAUDE.md, repo maps & context compression",
+      "description": "Audits and configures codebases for autonomous AI coding agents with AGENTS.md, CLAUDE.md, repo maps, and context-compression rules.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill ai-ready-repo",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/ai-ready-repo"
+    },
+    {
+      "slug": "prompt-engineering",
+      "name": "Prompt Engineering",
+      "category": "Meta & Agent Workflows",
+      "categoryId": "meta-and-agent-workflows",
+      "categoryOrder": 1,
+      "summary": "System prompts, structured outputs, few-shots & prompt caching",
+      "description": "Designs reliable system prompts, structured JSON outputs, few-shot examples, tool schemas, and prompt-caching layouts for production LLMs.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill prompt-engineering",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/prompt-engineering"
+    },
+    {
+      "slug": "mcp-server-builder",
+      "name": "MCP Server Builder",
+      "category": "AI Engineering, LLM & MCP",
+      "categoryId": "ai-engineering-llm-and-mcp",
+      "categoryOrder": 2,
+      "summary": "Design, secure & test MCP servers, tools & resources",
+      "description": "Designs, scaffolds, secures, and tests Model Context Protocol (MCP) servers, tools, resources, and prompts across stdio and HTTP transports.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill mcp-server-builder",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/mcp-server-builder"
+    },
+    {
+      "slug": "ai-agent-architecture",
+      "name": "AI Agent Architecture",
+      "category": "AI Engineering, LLM & MCP",
+      "categoryId": "ai-engineering-llm-and-mcp",
+      "categoryOrder": 2,
+      "summary": "Multi-agent orchestration, memory tiers & safety guardrails",
+      "description": "Architects single- and multi-agent systems with deterministic tool loops, memory tiers, subagent delegation, and human-in-the-loop guardrails.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill ai-agent-architecture",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/ai-agent-architecture"
+    },
+    {
+      "slug": "rag-and-llm-apps",
+      "name": "RAG and LLM Apps",
+      "category": "AI Engineering, LLM & MCP",
+      "categoryId": "ai-engineering-llm-and-mcp",
+      "categoryOrder": 2,
+      "summary": "Hybrid search (BM25 + vector), chunking, reranking & streaming UX",
+      "description": "Builds production RAG pipelines, hybrid retrieval (BM25 + vector), chunking, reranking, grounded citations, and streaming LLM UX.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill rag-and-llm-apps",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/rag-and-llm-apps"
+    },
+    {
+      "slug": "ai-evals-and-observability",
+      "name": "AI Evals and Observability",
+      "category": "AI Engineering, LLM & MCP",
+      "categoryId": "ai-engineering-llm-and-mcp",
+      "categoryOrder": 2,
+      "summary": "Golden datasets, LLM judges, regression gates & tracing",
+      "description": "Designs automated LLM and agent evaluation harnesses, golden datasets, rubrics, regression gates, and OpenTelemetry trace inspection.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill ai-evals-and-observability",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/ai-evals-and-observability"
+    },
+    {
+      "slug": "data-engineering-and-ml",
+      "name": "Data Engineering and ML",
+      "category": "AI Engineering, LLM & MCP",
+      "categoryId": "ai-engineering-llm-and-mcp",
+      "categoryOrder": 2,
+      "summary": "Idempotent ETL/ELT, data quality contracts & ML workflows",
+      "description": "Architects reliable ETL/ELT pipelines, dbt/analytics models, data quality contracts, feature engineering, and ML training/serving workflows.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill data-engineering-and-ml",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/data-engineering-and-ml"
+    },
+    {
+      "slug": "agent-browser",
+      "name": "Agent Browser",
+      "category": "AI Engineering, LLM & MCP",
+      "categoryId": "ai-engineering-llm-and-mcp",
+      "categoryOrder": 2,
+      "summary": "Persistent Chrome/Firefox automation via snapshot @eN refs",
+      "description": "Core agent-browser usage guide. Read this before running any agent-browser commands. Covers the snapshot-and-ref workflow, navigating pages, interacting with elements (click, fill, type, select), extracting text and data, taking screenshots, managing tabs, handling forms and auth, waiting for content, running multiple browser sessions in parallel, and troubleshooting common failures. Use when the user asks to interact with a website, fill a form, click something, extract data, take a screenshot, log into a site, test a web app, or automate any browser task.",
+      "packs": [
+        "ai"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill agent-browser",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/agent-browser"
+    },
+    {
+      "slug": "frontend-design",
+      "name": "Frontend Design",
+      "category": "Frontend, Design & Mobile",
+      "categoryId": "frontend-design-and-mobile",
+      "categoryOrder": 3,
+      "summary": "Semantic tokens, responsive layouts, WCAG AA & micro-interactions",
+      "description": "Crafts distinctive, accessible, production-grade UI design systems with semantic CSS tokens, responsive layouts, typography hierarchy, and crisp micro-interactions.",
+      "packs": [
+        "frontend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill frontend-design",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/frontend-design"
+    },
+    {
+      "slug": "design-taste-frontend",
+      "name": "Design Taste Frontend",
+      "category": "Frontend, Design & Mobile",
+      "categoryId": "frontend-design-and-mobile",
+      "categoryOrder": 3,
+      "summary": "Anti-slop UI system with tunable variance, motion & density dials",
+      "description": "Anti-slop UI engineering system with tunable design variance, motion intensity, and visual density that bans generic AI clichés.",
+      "packs": [
+        "frontend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill design-taste-frontend",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/design-taste-frontend"
+    },
+    {
+      "slug": "react-nextjs-best-practices",
+      "name": "React and Next.js Best Practices",
+      "category": "Frontend, Design & Mobile",
+      "categoryId": "frontend-design-and-mobile",
+      "categoryOrder": 3,
+      "summary": "React 19 / Next.js waterfalls, RSC boundaries & bundle tuning",
+      "description": "Optimizes React 19 and Next.js App Router applications—eliminating request waterfalls, shrinking bundles, fixing RSC boundaries, and tightening caching.",
+      "packs": [
+        "frontend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill react-nextjs-best-practices",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/react-nextjs-best-practices"
+    },
+    {
+      "slug": "pwa-and-web-performance",
+      "name": "PWA and Web Performance",
+      "category": "Frontend, Design & Mobile",
+      "categoryId": "frontend-design-and-mobile",
+      "categoryOrder": 3,
+      "summary": "Core Web Vitals (LCP/INP/CLS), service workers & offline PWAs",
+      "description": "Optimizes Core Web Vitals (LCP, INP, CLS), builds offline-first Progressive Web Apps with service workers, and tunes caching, media, and font loading.",
+      "packs": [
+        "frontend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill pwa-and-web-performance",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/pwa-and-web-performance"
+    },
+    {
+      "slug": "mobile-and-apple-hig",
+      "name": "Mobile and Apple HIG",
+      "category": "Frontend, Design & Mobile",
+      "categoryId": "frontend-design-and-mobile",
+      "categoryOrder": 3,
+      "summary": "Apple HIG (14 modules merged), iOS, Android, Flutter & React Native",
+      "description": "Consolidates Apple Human Interface Guidelines (14 HIG modules) and iOS, Android, Flutter, and React Native engineering for native-feeling mobile apps.",
+      "packs": [
+        "frontend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill mobile-and-apple-hig",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/mobile-and-apple-hig"
+    },
+    {
+      "slug": "angular-and-vue-frontend",
+      "name": "Angular and Vue Frontend",
+      "category": "Frontend, Design & Mobile",
+      "categoryId": "frontend-design-and-mobile",
+      "categoryOrder": 3,
+      "summary": "Modern Angular signals/standalone & Vue 3 Composition API",
+      "description": "Modern enterprise SPA engineering for Angular (standalone components, signals, migration) and Vue 3 (Composition API, Pinia, reactivity hygiene).",
+      "packs": [
+        "frontend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill angular-and-vue-frontend",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/angular-and-vue-frontend"
+    },
+    {
+      "slug": "wordpress-and-cms",
+      "name": "WordPress and CMS",
+      "category": "Frontend, Design & Mobile",
+      "categoryId": "frontend-design-and-mobile",
+      "categoryOrder": 3,
+      "summary": "WordPress blocks, plugins, themes & WooCommerce hardening",
+      "description": "Consolidates WordPress block/theme/plugin development, WooCommerce customization, performance tuning, and security hardening.",
+      "packs": [
+        "frontend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill wordpress-and-cms",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/wordpress-and-cms"
+    },
+    {
+      "slug": "system-architecture",
+      "name": "System Architecture",
+      "category": "Backend, APIs & Databases",
+      "categoryId": "backend-apis-and-databases",
+      "categoryOrder": 4,
+      "summary": "C4 diagrams, ADRs, modular monoliths & reliability reviews",
+      "description": "Designs scalable systems using C4 diagrams, Architecture Decision Records (ADRs), modular monoliths vs microservices, and trade-off reviews.",
+      "packs": [
+        "backend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill system-architecture",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/system-architecture"
+    },
+    {
+      "slug": "domain-modeling",
+      "name": "Domain Modeling",
+      "category": "Backend, APIs & Databases",
+      "categoryId": "backend-apis-and-databases",
+      "categoryOrder": 4,
+      "summary": "Ubiquitous language, GLOSSARY.md, CONTEXT.md & invariants",
+      "description": "Establishes ubiquitous language, CONTEXT.md and GLOSSARY.md files, and bounded-context boundaries for complex codebases.",
+      "packs": [
+        "backend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill domain-modeling",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/domain-modeling"
+    },
+    {
+      "slug": "api-design-and-docs",
+      "name": "API Design and Docs",
+      "category": "Backend, APIs & Databases",
+      "categoryId": "backend-apis-and-databases",
+      "categoryOrder": 4,
+      "summary": "REST/GraphQL/tRPC, OpenAPI 3.1, pagination & idempotency",
+      "description": "Designs consistent REST, GraphQL, and tRPC APIs with OpenAPI specs, cursor pagination, idempotency, rate limiting, versioning, and error contracts.",
+      "packs": [
+        "backend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill api-design-and-docs",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/api-design-and-docs"
+    },
+    {
+      "slug": "python-fastapi-pro",
+      "name": "Python and FastAPI Pro",
+      "category": "Backend, APIs & Databases",
+      "categoryId": "backend-apis-and-databases",
+      "categoryOrder": 4,
+      "summary": "Async FastAPI, Pydantic v2, uv/ruff/mypy & profiling",
+      "description": "Consolidates Python architecture, async FastAPI services, Pydantic v2 validation, uv/packaging, testing, and performance profiling.",
+      "packs": [
+        "backend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill python-fastapi-pro",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/python-fastapi-pro"
+    },
+    {
+      "slug": "typescript-node-pro",
+      "name": "TypeScript and Node Pro",
+      "category": "Backend, APIs & Databases",
+      "categoryId": "backend-apis-and-databases",
+      "categoryOrder": 4,
+      "summary": "Strict TypeScript, Node.js runtime safety & monorepos",
+      "description": "Consolidates strict TypeScript, Node.js runtime engineering, monorepo workflows, runtime validation, error handling, and async concurrency patterns.",
+      "packs": [
+        "backend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill typescript-node-pro",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/typescript-node-pro"
+    },
+    {
+      "slug": "systems-languages-pro",
+      "name": "Systems Languages Pro",
+      "category": "Backend, APIs & Databases",
+      "categoryId": "backend-apis-and-databases",
+      "categoryOrder": 4,
+      "summary": "Idiomatic Go, Rust & JVM concurrency, safety & profiling",
+      "description": "Consolidates idiomatic Go, Rust, and JVM backend engineering—concurrency, memory safety, error handling, profiling, and clean module boundaries.",
+      "packs": [
+        "backend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill systems-languages-pro",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/systems-languages-pro"
+    },
+    {
+      "slug": "databases-and-supabase",
+      "name": "Databases and Supabase",
+      "category": "Backend, APIs & Databases",
+      "categoryId": "backend-apis-and-databases",
+      "categoryOrder": 4,
+      "summary": "Postgres indexing, zero-downtime migrations, Supabase RLS & NoSQL",
+      "description": "Consolidates PostgreSQL optimization, indexing, zero-downtime migrations, Supabase RLS/Edge Functions, Firebase BaaS, ClickHouse, and NoSQL schema design.",
+      "packs": [
+        "backend"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill databases-and-supabase",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/databases-and-supabase"
+    },
+    {
+      "slug": "test-driven-development",
+      "name": "Test-Driven Development",
+      "category": "Testing, Debugging & Code Quality",
+      "categoryId": "testing-debugging-and-code-quality",
+      "categoryOrder": 5,
+      "summary": "Strict Red-Green-Refactor TDD (7 TDD skills consolidated)",
+      "description": "Enforces strict Red-Green-Refactor TDD across unit and integration tests with anti-rationalization checks and edge-case coverage (consolidates 7 TDD skills).",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill test-driven-development",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/test-driven-development"
+    },
+    {
+      "slug": "systematic-debugging",
+      "name": "Systematic Debugging",
+      "category": "Testing, Debugging & Code Quality",
+      "categoryId": "testing-debugging-and-code-quality",
+      "categoryOrder": 5,
+      "summary": "Reproduce → isolate → root-cause hypothesis → regression test",
+      "description": "Root-cause hypothesis-driven debugging workflow—reproduce, isolate, trace, fix once, and add a regression test instead of shotgun patching.",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill systematic-debugging",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/systematic-debugging"
+    },
+    {
+      "slug": "playwright-e2e-testing",
+      "name": "Playwright E2E Testing",
+      "category": "Testing, Debugging & Code Quality",
+      "categoryId": "testing-debugging-and-code-quality",
+      "categoryOrder": 5,
+      "summary": "Role locators, storageState, traces & flake-free CI sharding",
+      "description": "Builds fast, flake-free Playwright end-to-end tests using semantic role locators, auth storageState, network stubs, traces, and CI sharding.",
+      "packs": [
+        "quality"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill playwright-e2e-testing",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/playwright-e2e-testing"
+    },
+    {
+      "slug": "code-review-and-refactoring",
+      "name": "Code Review and Refactoring",
+      "category": "Testing, Debugging & Code Quality",
+      "categoryId": "testing-debugging-and-code-quality",
+      "categoryOrder": 5,
+      "summary": "High-signal PR reviews & safe incremental refactoring",
+      "description": "Conducts high-signal code reviews focused on bugs, edge cases, security, and maintainability—plus safe incremental refactoring and tech-debt cleanup.",
+      "packs": [
+        "core",
+        "quality"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill code-review-and-refactoring",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/code-review-and-refactoring"
+    },
+    {
+      "slug": "git-and-pr-workflows",
+      "name": "Git and PR Workflows",
+      "category": "Testing, Debugging & Code Quality",
+      "categoryId": "testing-debugging-and-code-quality",
+      "categoryOrder": 5,
+      "summary": "Conventional commits, worktrees, rebasing & PR hygiene",
+      "description": "Consolidates clean Git workflows, conventional commits, safe rebasing, parallel git worktrees, PR descriptions, and resolving review comments cleanly.",
+      "packs": [
+        "quality"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill git-and-pr-workflows",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/git-and-pr-workflows"
+    },
+    {
+      "slug": "cicd-and-deployment",
+      "name": "CI/CD and Deployment",
+      "category": "Cloud, DevOps & Infrastructure",
+      "categoryId": "cloud-devops-and-infrastructure",
+      "categoryOrder": 6,
+      "summary": "GitHub Actions, zero-downtime deploys & rollback playbooks",
+      "description": "Builds fast, secure GitHub Actions pipelines, zero-downtime deploys (Vercel, Netlify, Cloudflare, containers), preview environments, and rollback playbooks.",
+      "packs": [
+        "devops"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill cicd-and-deployment",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/cicd-and-deployment"
+    },
+    {
+      "slug": "docker-and-kubernetes",
+      "name": "Docker and Kubernetes",
+      "category": "Cloud, DevOps & Infrastructure",
+      "categoryId": "cloud-devops-and-infrastructure",
+      "categoryOrder": 6,
+      "summary": "Multi-stage non-root Docker, K8s probes, Helm & autoscaling",
+      "description": "Crafts lean multi-stage Dockerfiles, hardened containers, Kubernetes/Helm manifests, probes, autoscaling, and zero-downtime cluster ops.",
+      "packs": [
+        "devops"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill docker-and-kubernetes",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/docker-and-kubernetes"
+    },
+    {
+      "slug": "terraform-and-iac",
+      "name": "Terraform and IaC",
+      "category": "Cloud, DevOps & Infrastructure",
+      "categoryId": "cloud-devops-and-infrastructure",
+      "categoryOrder": 6,
+      "summary": "Modular Terraform, remote locking & drift safety (5 merged)",
+      "description": "Consolidates all 5 Terraform skills into modular Infrastructure as Code with remote state locking, drift detection, policy checks, and multi-env promotion.",
+      "packs": [
+        "devops"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill terraform-and-iac",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/terraform-and-iac"
+    },
+    {
+      "slug": "cloud-aws-azure-gcp",
+      "name": "Cloud AWS Azure GCP",
+      "category": "Cloud, DevOps & Infrastructure",
+      "categoryId": "cloud-devops-and-infrastructure",
+      "categoryOrder": 6,
+      "summary": "AWS, Azure/Foundry & GCP patterns (124+ cloud skills merged)",
+      "description": "Consolidates 116 Azure SDK skills (incl. Microsoft Foundry/AI), 8 AWS skills, and GCP patterns into one multi-cloud architecture, IAM, and FinOps playbook.",
+      "packs": [
+        "devops"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill cloud-aws-azure-gcp",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/cloud-aws-azure-gcp"
+    },
+    {
+      "slug": "linux-bash-and-sre",
+      "name": "Linux Bash and SRE",
+      "category": "Cloud, DevOps & Infrastructure",
+      "categoryId": "cloud-devops-and-infrastructure",
+      "categoryOrder": 6,
+      "summary": "Defensive Bash, Linux triage, OTel/Prometheus & runbooks",
+      "description": "Consolidates defensive Bash scripting, Linux troubleshooting, Prometheus/OpenTelemetry observability, alerting, and incident-response runbooks.",
+      "packs": [
+        "devops"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill linux-bash-and-sre",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/linux-bash-and-sre"
+    },
+    {
+      "slug": "security-audit-and-owasp",
+      "name": "Security Audit and OWASP",
+      "category": "Security & AppSec",
+      "categoryId": "security-and-appsec",
+      "categoryOrder": 7,
+      "summary": "OWASP Top 10, SAST, auth/JWT hardening & dependency audits",
+      "description": "Audits codebases for OWASP Top 10 vulnerabilities, auth/JWT flaws, injection, SSRF, XSS, insecure dependencies, and secret leaks before release.",
+      "packs": [
+        "core",
+        "security"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill security-audit-and-owasp",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/security-audit-and-owasp"
+    },
+    {
+      "slug": "cloud-and-infra-security",
+      "name": "Cloud and Infra Security",
+      "category": "Security & AppSec",
+      "categoryId": "security-and-appsec",
+      "categoryOrder": 7,
+      "summary": "IAM least privilege, secrets rotation & compliance baselines",
+      "description": "Hardens IAM policies, secrets rotation, KMS encryption, container/network boundaries, and SOC2/ISO/CIS compliance posture across AWS, Azure, and GCP.",
+      "packs": [
+        "security"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill cloud-and-infra-security",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/cloud-and-infra-security"
+    },
+    {
+      "slug": "threat-modeling-and-pentest",
+      "name": "Threat Modeling and Pentest",
+      "category": "Security & AppSec",
+      "categoryId": "security-and-appsec",
+      "categoryOrder": 7,
+      "summary": "STRIDE threat models, attack trees & authorized testing",
+      "description": "Performs STRIDE threat modeling, attack-tree analysis, and authorized security-testing checklists (API/web/cloud) with reproducible remediation notes.",
+      "packs": [
+        "security"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill threat-modeling-and-pentest",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/threat-modeling-and-pentest"
+    },
+    {
+      "slug": "seo-and-geo-dominance",
+      "name": "SEO and GEO Dominance",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "Technical SEO, pSEO, schema & AI-search GEO (15+ merged)",
+      "description": "Consolidates 13+ SEO skills into one playbook for technical SEO audits, site architecture, programmatic SEO, cannibalization fixes, schema, and AI-search (GEO).",
+      "packs": [
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill seo-and-geo-dominance",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/seo-and-geo-dominance"
+    },
+    {
+      "slug": "conversion-copywriting-and-cro",
+      "name": "Conversion Copywriting and CRO",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "Landing pages, CTAs, A/B hypotheses & funnel teardowns",
+      "description": "Writes high-converting landing pages, sharp hero copy, CTAs, pricing pages, A/B test hypotheses, and funnel teardowns rooted in real user objections.",
+      "packs": [
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill conversion-copywriting-and-cro",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/conversion-copywriting-and-cro"
+    },
+    {
+      "slug": "linkedin-and-social-growth",
+      "name": "LinkedIn and Social Growth",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "LinkedIn, X & Threads hooks, threads & creator authority",
+      "description": "Builds creator authority on LinkedIn, X (Twitter), and Threads with scroll-stopping hooks, thread frameworks, profile optimization, and launch playbooks.",
+      "packs": [
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill linkedin-and-social-growth",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/linkedin-and-social-growth"
+    },
+    {
+      "slug": "humanizer",
+      "name": "Humanizer",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "Strips robotic AI filler words & cadence from docs and copy",
+      "description": "Strips robotic AI filler words, overused rhetorical structures, and hyper-formal phrasing from docs, READMEs, and copy.",
+      "packs": [
+        "core",
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill humanizer",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/humanizer"
+    },
+    {
+      "slug": "growth-and-retention-loops",
+      "name": "Growth and Retention Loops",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "Viral loops, activation, cohorts, cold outreach & localization",
+      "description": "Designs viral/referral loops, PLG activation funnels, retention cohorts, cold-outreach sequences, and India-first/global localization strategies.",
+      "packs": [
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill growth-and-retention-loops",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/growth-and-retention-loops"
+    },
+    {
+      "slug": "startup-and-product-strategy",
+      "name": "Startup and Product Strategy",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "PRDs, market sizing, pricing & unit economics (6 merged)",
+      "description": "Consolidates 6 startup & analyst skills covering PRDs, market sizing, pricing, unit economics, financial modeling, and 0-to-1 launch execution.",
+      "packs": [
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill startup-and-product-strategy",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/startup-and-product-strategy"
+    },
+    {
+      "slug": "workflow-and-saas-automation",
+      "name": "Workflow and SaaS Automation",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "Webhooks & API workflows across SaaS tools (85+ merged)",
+      "description": "Consolidates 84 SaaS automation skills (Slack, Notion, Linear, GitHub, Airtable, HubSpot, Stripe, Gmail, n8n/Zapier) into reliable webhook and API workflows.",
+      "packs": [
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill workflow-and-saas-automation",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/workflow-and-saas-automation"
+    },
+    {
+      "slug": "docs-decks-and-media",
+      "name": "Docs Decks and Media",
+      "category": "Growth, Marketing, Content & Operations",
+      "categoryId": "growth-marketing-content-and-operations",
+      "categoryOrder": 8,
+      "summary": "Technical docs, exec decks, spreadsheets & video repo link",
+      "description": "Produces crisp technical docs, executive reports, slide decks, spreadsheets, and programmatic media—linking to video-reels-shorts-skills for full 9:16 video editing.",
+      "packs": [
+        "growth"
+      ],
+      "installCmd": "npx skills add mayurrathi/awesome-agent-skills --skill docs-decks-and-media",
+      "githubUrl": "https://github.com/mayurrathi/awesome-agent-skills/tree/main/skills/docs-decks-and-media"
+    }
+  ],
+  "generatedAt": "2026-12-23"
+}

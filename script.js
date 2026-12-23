@@ -64,7 +64,22 @@
 
   function initScrollSpy() {
     const navLinks = Array.from(document.querySelectorAll('.desktop-nav a[href^="#"]'));
-    if (!navLinks.length || typeof IntersectionObserver === "undefined") return;
+    if (!navLinks.length) return;
+
+    if (CSS.supports && CSS.supports("scroll-target-group: auto")) {
+      const syncCurrent = function () {
+        const current = document.querySelector('.desktop-nav a:target-current');
+        navLinks.forEach(function (link) {
+          link.classList.toggle("is-active", link === current);
+          link.setAttribute("aria-current", link === current ? "true" : "false");
+        });
+      };
+      syncCurrent();
+      document.addEventListener("scrollend", syncCurrent, { passive: true });
+      return;
+    }
+
+    if (typeof IntersectionObserver === "undefined") return;
 
     const sections = navLinks
       .map(function (link) {
@@ -197,7 +212,7 @@
       const latest = validPosts.slice(0, 3);
       if (!latest.length) return;
 
-      grid.innerHTML = "";
+      grid.replaceChildren();
       latest.forEach(function (post) {
         const linkHref = post.isExternal ? post.slug : "blog/post.html?slug=" + encodeURIComponent(post.slug);
         const anchor = document.createElement("a");
@@ -235,6 +250,43 @@
     }
   }
 
+  function initCopyButtons() {
+    document.querySelectorAll("[data-copy-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        const cmd = btn.getAttribute("data-copy-cmd") || "";
+        if (!cmd) return;
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(cmd);
+            ok = true;
+          }
+        } catch (e) { /* fallback */ }
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = cmd;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          ta.remove();
+        }
+        const label = btn.querySelector("span");
+        const prev = label ? label.textContent : "Copy";
+        if (ok) {
+          btn.classList.add("is-copied");
+          if (label) label.textContent = "Copied";
+          setTimeout(function () {
+            btn.classList.remove("is-copied");
+            if (label) label.textContent = prev;
+          }, 1800);
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHeaderScroll();
     initThemeToggle();
@@ -243,5 +295,6 @@
     initPracticeTabs();
     initExperienceFilter();
     initBlogPreviews();
+    initCopyButtons();
   });
 })();

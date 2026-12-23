@@ -1,53 +1,27 @@
-# Mayur Rathi - Personal Portfolio
+# Mayur Rathi · Portfolio & Agent Skills Directory
 
-This repository contains the source code for the personal portfolio website hosted at `mayur.bhopal.dev`. The site is a modern, single-page application (SPA) with an integrated Markdown-based blog.
+Personal website hosted on GitHub Pages at `https://mayur.bhopal.dev` featuring the Architectural Cloud Studio design system, interactive Agentic AI / Google CCAI & GECX workbench, Markdown-driven blog, downloadable CV, and interactive **Awesome Agent Skills v2.0** directory.
 
-## Site Structure
+## Key Files & Structure
 
-The application is built using standard HTML, CSS, and Vanilla JavaScript with a custom-engineered markdown blog parser.
+- `index.html`, `portfolio.css`, `script.js`: Main portfolio featuring light/dark theme (`portfolio_theme`), blueprint dot-grid hero (`assets/hero.webp` / `hero.jpg`), downloadable CV (`assets/Mayur_Rathi_CV.pdf`), Enterprise Agentic AI / CCAI / GECX workbench, **Awesome Agent Skills v2.0** spotlight, experience filter, community leadership, endorsements, and blog previews.
+- `skills/`: Interactive **Awesome Agent Skills v2.0** directory (`skills/index.html`, `skills/skills.css`, `skills/skills.js`, `skills/skills-data.json`) indexing all 51 curated super-skills across 8 categories and 8 preset packs with instant search (`/`), pack tabs, category select, URL sync, one-click CLI install copy, and direct GitHub source links.
+- `scripts/sync-skills.js`: Zero-dependency Node script that syncs `awesome-agent-skills` (`README.md`, `install.sh`, and `skills/*/SKILL.md` frontmatter) into `skills/skills-data.json`.
+- `js/command-palette.js`: Native `<dialog closedby="any">` site-wide command palette (`⌘K` / `Ctrl+K`) searching pages, all 51 Agent Skills, blog articles, theme toggle, and quick actions.
+- `js/icons.js`: Lightweight inline SVG icon helper used by `/skills/`.
+- `blog/`: Static Markdown-driven blog (`blog/index.html`, `blog/post.html`, `blog/blog.css`, `blog/blog.js`, `blog/fetchPosts.js`) with SRI-verified Fuse.js, Marked, DOMPurify, and Highlight.js CDN dependencies, plus LinkedIn post embeds and `blog/feed.xml`.
+- `scripts/generate-posts.js` & `.github/workflows/generate-posts-json.yml`: Rebuilds `blog/posts/posts.json` on pushes to `blog/posts/*.md` or daily via cron (`0 4 * * *`).
+- `llms.txt`: AI-crawler-friendly site summary indexing Mayur Rathi's architecture work, writing, and Agent Skills directory.
+- `sitemap.xml`: XML sitemap covering `/`, `/skills/`, `/blog/`, and all published articles.
+- `TODO.md`: Deferred checklist for evaluating/installing additional viral web-dev agent skills.
+- `.nojekyll`: Ensures GitHub Pages serves frontmatter Markdown files verbatim.
 
-### Core Files
-* `index.html`: The main landing page. Contains all the primary sections including Hero, About, Experience, Community, Projects, Publications, In the News, Talks, and Skills.
-* `styles.css`: The global stylesheet containing the design system tokens, responsive grid layouts, animations, dark/light mode (`data-theme`), and the new side-panel navigation styles.
-* `script.js`: Handles interactivity, including the slide-in side panel menu `side-panel`, scroll-spy for the floating navigation, custom cursor, theme toggling, and intersection observers for scroll animations.
-* `sitemap.xml`: XML sitemap for search engine crawlers, linking the homepage and all blog posts.
+## Common Maintenance Commands
 
-### Blog System (`/blog`)
-The blog system is statically hosted on GitHub Pages but dynamically renders `.md` files in the browser using JavaScript.
-* `blog/index.html`: The main blog listing page with topic filters.
-* `blog/post.html`: The template page that loads requested blog content based on the `?slug=` URL parameter.
-* `blog/blog.css` & `blog/blog.js`: Specific styling and logic for the blog interface.
-* `blog/fetchPosts.js`: Global utility logic that parses the JSON post list.
-* `blog/posts/`: Directory containing all the actual raw Markdown (`.md`) files.
-* `blog/posts/posts.json`: The central registry mapping slugs to metadata (date, title, tags, read time).
+```bash
+# Refresh skills/skills-data.json from awesome-agent-skills
+node scripts/sync-skills.js
 
-## Navigation Architecture
-
-As of the recent overhaul, the site features:
-1. **Floating Bottom Nav (`.floating-nav`)**: A context-aware sticky bar containing quick shortcuts to Home, About, Experience, Community, Blog, and Contact.
-2. **Slide-In Side Panel (`.side-panel`)**: A glassmorphism menu sliding in from the right, organized into "Navigate", "Content", and "Connect" sections.
-3. **Social Icon Rows (`.social-row`)**: Consistent circular icons pointing to external networks (LinkedIn, Twitter, GitHub, etc.) located in the hero section, the side panel, and the footer.
-
----
-
-## 🚀 Future Implementations Pending
-
-The recent structural overhaul established the framework for several new content areas. The following tasks are pending final implementation:
-
-### 1. Replace Placeholder Content
-Three new sections were added to `index.html` with placeholder text and structural cards. You must update these with your real achievements:
-- [ ] **Projects Section (`#projects`)**: Update the title, description, and link (`href="#"`) for your side-projects, apps, or tools.
-- [ ] **Publications Section (`#publications`)**: Replace the placeholder title, journal names, and dates for your featured articles or papers.
-- [ ] **In the News Section (`#news`)**: Update media mentions, outlet names, and feature dates.
-
-### 2. Connect Social Links
-- [x] Verified and updated all social row links to point to the correct handles (`mayur_lyf`, `techunfiltered`, `Befikarraahi`).
-
-### 3. Dynamic External Blog Integration (Medium/LinkedIn)
-- [ ] Currently, the blog system only renders internal Markdown files via `posts.json`. Future enhancements involve implementing a hybrid fetching strategy to pull posts concurrently from a Medium RSS feed and a LinkedIn JSON export into `fetchPosts.js`.
-
-### 4. Blog Assets Optimization
-- [ ] Consider adding a GitHub Action to automatically optimize/compress images placed in `blog/images/` and convert them to `.webp` for ideal mobile performance, as recommended during the SEO audit. 
-
----
-_Crafted for high performance, accessibility, and modern aesthetics._
+# Rebuild blog/posts/posts.json
+node scripts/generate-posts.js
+```

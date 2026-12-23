@@ -8,8 +8,8 @@ on:
       - main
   workflow_dispatch:
   schedule:
-    # Run every 15 minutes to catch commits made via PAT which dont trigger push events
-    - cron: '*/15 * * * *'
+    # Run once daily to catch commits made via PAT which don't trigger push events
+    - cron: '0 4 * * *'
 
 jobs:
   update-posts-json:

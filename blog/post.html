@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title id="page-title">Article | Mayur Rathi</title>
   <meta name="description" id="page-desc" content="" />
 
@@ -42,21 +43,24 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="../portfolio.css?v=20261215b" />
-  <link rel="stylesheet" href="blog.css?v=20261215b" />
+  <link rel="stylesheet" href="../portfolio.css?v=20261223" />
+  <link rel="stylesheet" href="blog.css?v=20261223" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
   <link rel="apple-touch-icon" href="../assets/favicon.png" />
 
-  <!-- Syntax Highlighting -->
+  <!-- Syntax Highlighting (SRI verified) -->
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css" />
+    href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css"
+    integrity="sha384-wH75j6z1lH97ZOpMOInqhgKzFkAInZPPSPlZpYKYTOqsaizPvhQZmAtLcPKXpLyH"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer" />
 
   <link rel="canonical" id="canonical-url" href="https://mayur.bhopal.dev/blog/" />
   <script type="application/ld+json" id="schema-article">{}</script>
   <script type="application/ld+json" id="schema-breadcrumb">{}</script>
 </head>
 
-<body>
+<body data-root=".." data-page="blog-post">
   <div class="reading-progress" id="reading-progress"></div>
 
   <!-- Single-Line Header -->
@@ -66,12 +70,23 @@
 
       <nav class="desktop-nav" aria-label="Article navigation">
         <a href="../">Portfolio</a>
+        <a href="../skills/">Agent Skills</a>
         <a href="./">All posts</a>
         <a href="https://www.linkedin.com/in/mayurrathi26/recent-activity/all/" target="_blank" rel="noopener">LinkedIn Activity</a>
         <a href="feed.xml">RSS</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="cmd-trigger" data-cmd-open aria-label="Open quick search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span class="cmd-trigger-label">Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark mode">
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -108,6 +123,7 @@
     </div>
     <nav class="mobile-drawer-links" aria-label="Mobile navigation">
       <a href="../">Portfolio</a>
+      <a href="../skills/">Agent Skills</a>
       <a href="./">All posts</a>
       <a href="https://www.linkedin.com/in/mayurrathi26/recent-activity/all/" target="_blank" rel="noopener">LinkedIn Activity</a>
       <a href="feed.xml">RSS Feed</a>
@@ -161,8 +177,19 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"
+    integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"
+    integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"
+    integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script src="../js/command-palette.js?v=20261223"></script>
 
   <script>
     (function () {
@@ -288,7 +315,7 @@
           });
 
           const metaHeader = document.getElementById("post-meta-header");
-          metaHeader.innerHTML = "";
+          metaHeader.replaceChildren();
 
           const topMeta = document.createElement("div");
           topMeta.className = "post-meta-top tabular";
@@ -349,14 +376,21 @@
 
           // Strip YAML frontmatter cleanly
           const mdClean = md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
-          const html = typeof marked !== "undefined" ? marked.parse(mdClean) : mdClean;
+          const rawHtml = typeof marked !== "undefined" ? marked.parse(mdClean) : mdClean;
+          const html = typeof DOMPurify !== "undefined" ? DOMPurify.sanitize(rawHtml) : rawHtml;
 
           const temp = document.createElement("div");
           temp.innerHTML = html;
           const firstH1 = temp.querySelector("h1");
           if (firstH1) firstH1.remove();
 
-          document.getElementById("post-content").innerHTML = temp.innerHTML;
+          const postContentEl = document.getElementById("post-content");
+          postContentEl.innerHTML = temp.innerHTML;
+          if (typeof hljs !== "undefined") {
+            postContentEl.querySelectorAll("pre code").forEach(function (block) {
+              hljs.highlightElement(block);
+            });
+          }
 
           // Wrap tables in a horizontally scrollable container on narrow viewports
           document.querySelectorAll("#post-content table").forEach(function (tbl) {
