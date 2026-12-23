@@ -1,0 +1,85 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Mayur Rathi — AI Systems Builder, GCP &amp; DevRel Leader</title>
+  <desc id="hero-desc">Designing production AI agent ecosystems, developer tooling, and high-trust tech communities.</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="indigo-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 60) rotate(22) scale(520 260)">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.30"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan-aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1050 260) rotate(-18) scale(480 250)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="1198" height="298" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip)">
+    <rect width="1200" height="300" fill="url(#bg-grad)"/>
+    <rect width="1200" height="300" fill="url(#grid)"/>
+    <rect width="1200" height="300" fill="url(#indigo-aura)"/>
+    <rect width="1200" height="300" fill="url(#cyan-aura)"/>
+
+    <!-- Subtle geometric accent motif on the right -->
+    <g opacity="0.22">
+      <circle cx="1040" cy="145" r="118" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="1040" cy="145" r="78" stroke="#818CF8" stroke-width="1"/>
+      <circle cx="1040" cy="145" r="38" stroke="#22D3EE" stroke-width="1" stroke-opacity="0.6"/>
+      <circle cx="962" cy="145" r="3.5" fill="#22D3EE"/>
+      <circle cx="1118" cy="145" r="3.5" fill="#818CF8"/>
+      <circle cx="1040" cy="27" r="3" fill="#38BDF8"/>
+    </g>
+
+    <!-- Eyebrow label -->
+    <rect x="64" y="52" width="490" height="28" rx="14" fill="#1E293B" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+    <circle cx="80" cy="66" r="4" fill="#22D3EE"/>
+    <text x="94" y="70" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.2">AI SYSTEMS BUILDER · GCP &amp; DEVREL LEADER · OPEN-SOURCE</text>
+
+    <!-- Main headline -->
+    <text x="64" y="148" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2">Mayur Rathi</text>
+
+    <!-- Accent rule -->
+    <rect x="64" y="164" width="210" height="3" rx="1.5" fill="url(#accent-line)"/>
+
+    <!-- Subtitle -->
+    <text x="64" y="198" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="19.5" font-weight="400">Designing production AI agent ecosystems, developer tooling, and high-trust tech communities.</text>
+
+    <!-- Bottom pill tags -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="12.5" font-weight="600">
+      <rect x="64" y="232" width="222" height="32" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <circle cx="82" cy="248" r="3.5" fill="#6366F1"/>
+      <text x="94" y="252" fill="#E2E8F0">Organizer @ GDG Cloud Bhopal</text>
+
+      <rect x="298" y="232" width="112" height="32" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <circle cx="316" cy="248" r="3.5" fill="#22D3EE"/>
+      <text x="328" y="252" fill="#E2E8F0">Bhopal.dev</text>
+
+      <rect x="422" y="232" width="194" height="32" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <circle cx="440" cy="248" r="3.5" fill="#38BDF8"/>
+      <text x="452" y="252" fill="#E2E8F0">51+ Agent Super-Skills</text>
+
+      <rect x="628" y="232" width="154" height="32" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <circle cx="646" cy="248" r="3.5" fill="#10B981"/>
+      <text x="658" y="252" fill="#E2E8F0">mayur.bhopal.dev</text>
+    </g>
+  </g>
+
+  <!-- Crisp outer hairline border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="20" stroke="#1E293B" stroke-width="1.5"/>
+</svg>
