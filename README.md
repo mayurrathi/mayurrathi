@@ -1,27 +1,41 @@
-# Mayur Rathi · Portfolio & Agent Skills Directory
+### Hi, I'm Mayur Rathi
 
-Personal website hosted on GitHub Pages at `https://mayur.bhopal.dev` featuring the Architectural Cloud Studio design system, interactive Agentic AI / Google CCAI & GECX workbench, Markdown-driven blog, downloadable CV, and interactive **Awesome Agent Skills v2.0** directory.
+Senior Conversation Bot Engineer, Conversational AI Solutions Architect, and AI Community Engineer based in Pune, India. I design enterprise **Google CCAI**, **Gemini Enterprise (GECX)**, and multi-agent **Google ADK** systems at Quantiphi Analytics — reaching 95% self-service containment across 20M-subscriber telecom deployments — and maintain open-source AI agent skill libraries.
 
-## Key Files & Structure
+<p align="left">
+  <a href="https://mayur.bhopal.dev/"><img src="https://img.shields.io/badge/-Portfolio-0B57D0?style=flat-square&logo=googlechrome&logoColor=white" alt="Mayur Rathi portfolio at mayur.bhopal.dev" /></a>
+  <a href="https://mayur.bhopal.dev/skills/"><img src="https://img.shields.io/badge/-Agent%20Skills%20Directory-0B57D0?style=flat-square&logo=googlegemini&logoColor=white" alt="Awesome Agent Skills v2.0 interactive directory" /></a>
+  <a href="https://www.linkedin.com/in/mayurrathi26/"><img src="https://img.shields.io/badge/-LinkedIn-1F2937?style=flat-square&logo=linkedin&logoColor=white" alt="Mayur Rathi on LinkedIn" /></a>
+  <a href="https://x.com/mayur_lyf"><img src="https://img.shields.io/badge/-X%20%40mayur__lyf-1F2937?style=flat-square&logo=x&logoColor=white" alt="Mayur Rathi on X" /></a>
+  <a href="https://x.com/techunfiltered"><img src="https://img.shields.io/badge/-TechUnfiltered-1F2937?style=flat-square&logo=x&logoColor=white" alt="TechUnfiltered on X" /></a>
+  <a href="mailto:mayurrathicloud@gmail.com"><img src="https://img.shields.io/badge/-Email-1F2937?style=flat-square&logo=gmail&logoColor=white" alt="Email Mayur Rathi" /></a>
+</p>
 
-- `index.html`, `portfolio.css`, `script.js`: Main portfolio featuring light/dark theme (`portfolio_theme`), blueprint dot-grid hero (`assets/hero.webp` / `hero.jpg`), downloadable CV (`assets/Mayur_Rathi_CV.pdf`), Enterprise Agentic AI / CCAI / GECX workbench, **Awesome Agent Skills v2.0** spotlight, experience filter, community leadership, endorsements, and blog previews.
-- `skills/`: Interactive **Awesome Agent Skills v2.0** directory (`skills/index.html`, `skills/skills.css`, `skills/skills.js`, `skills/skills-data.json`) indexing all 51 curated super-skills across 8 categories and 8 preset packs with instant search (`/`), pack tabs, category select, URL sync, one-click CLI install copy, and direct GitHub source links.
-- `scripts/sync-skills.js`: Zero-dependency Node script that syncs `awesome-agent-skills` (`README.md`, `install.sh`, and `skills/*/SKILL.md` frontmatter) into `skills/skills-data.json`.
-- `js/command-palette.js`: Native `<dialog closedby="any">` site-wide command palette (`⌘K` / `Ctrl+K`) searching pages, all 51 Agent Skills, blog articles, theme toggle, and quick actions.
-- `js/icons.js`: Lightweight inline SVG icon helper used by `/skills/`.
-- `blog/`: Static Markdown-driven blog (`blog/index.html`, `blog/post.html`, `blog/blog.css`, `blog/blog.js`, `blog/fetchPosts.js`) with SRI-verified Fuse.js, Marked, DOMPurify, and Highlight.js CDN dependencies, plus LinkedIn post embeds and `blog/feed.xml`.
-- `scripts/generate-posts.js` & `.github/workflows/generate-posts-json.yml`: Rebuilds `blog/posts/posts.json` on pushes to `blog/posts/*.md` or daily via cron (`0 4 * * *`).
-- `llms.txt`: AI-crawler-friendly site summary indexing Mayur Rathi's architecture work, writing, and Agent Skills directory.
-- `sitemap.xml`: XML sitemap covering `/`, `/skills/`, `/blog/`, and all published articles.
-- `TODO.md`: Deferred checklist for evaluating/installing additional viral web-dev agent skills.
-- `.nojekyll`: Ensures GitHub Pages serves frontmatter Markdown files verbatim.
+- **Currently:** Architecting enterprise voice and chat automation with **Google CCAI**, **Gemini Enterprise (GECX)**, **Dialogflow CX**, and **Google ADK** at Quantiphi Analytics (Rogers Canada, Macy's USA).
+- **Open Source:** Maintaining [**Awesome Agent Skills v2.0**](https://github.com/mayurrathi/awesome-agent-skills) (51 curated AI agent super-skills for Claude Code, Antigravity, Cursor, and Codex) and [**Video Reels & Shorts Skills**](https://github.com/mayurrathi/video-reels-shorts-skills).
+- **Community:** Organizer at **GDG Cloud Bhopal** (21 → 2,400+ members) and former APAC Google Cloud EDU Lead (36,000+ learners enabled across 80+ institutions).
+- **Core Stack:** Google Cloud (PCA) · Dialogflow CX / CCAI · Gemini / Vertex AI · Google ADK · Python · FastAPI · TypeScript · Cloud Run · Terraform.
 
-## Common Maintenance Commands
+---
 
-```bash
-# Refresh skills/skills-data.json from awesome-agent-skills
-node scripts/sync-skills.js
+#### Selected Work
 
-# Rebuild blog/posts/posts.json
-node scripts/generate-posts.js
-```
+- [**awesome-agent-skills**](https://github.com/mayurrathi/awesome-agent-skills) — 51 zero-bloat AI agent super-skills across 8 preset packs (`npx skills add mayurrathi/awesome-agent-skills`) · [Interactive directory](https://mayur.bhopal.dev/skills/)
+- [**video-reels-shorts-skills**](https://github.com/mayurrathi/video-reels-shorts-skills) — 14 production skills for 9:16 vertical video pipelines, FFmpeg, HyperFrames motion graphics, and EBU QA
+- [**stock-market-dashboard**](https://github.com/mayurrathi/stock-market-dashboard) — Real-time NSE & BSE stock market intelligence dashboard
+- [**mayur.bhopal.dev**](https://mayur.bhopal.dev/) — Google Design–inspired portfolio, interactive CCAI/GECX architecture workbench, and [writing](https://mayur.bhopal.dev/blog/)
+
+---
+
+<details>
+  <summary>GitHub activity</summary>
+  <br />
+  <p align="left">
+    <img height="165" src="https://github-readme-stats.vercel.app/api?username=mayurrathi&show_icons=true&hide_border=true&theme=transparent" alt="Mayur Rathi's GitHub activity statistics" />
+    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mayurrathi&layout=compact&hide_border=true&theme=transparent" alt="Mayur Rathi's top programming languages on GitHub" />
+  </p>
+</details>
+
+Open to enterprise AI architecture, GTM pre-sales, speaking, and open-source collaborations — [email me](mailto:mayurrathicloud@gmail.com) or download my [CV (PDF)](https://mayur.bhopal.dev/assets/Mayur_Rathi_CV.pdf).
+
+<sub>Looking for the portfolio website's repository structure and maintenance commands? See [DOCS.md](DOCS.md).</sub>
