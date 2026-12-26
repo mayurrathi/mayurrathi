@@ -22,7 +22,8 @@ Senior Conversation Bot Engineer, Conversational AI Solutions Architect, and AI 
 
 - [**awesome-agent-skills**](https://github.com/mayurrathi/awesome-agent-skills) — 51 zero-bloat AI agent super-skills across 8 preset packs (`npx skills add mayurrathi/awesome-agent-skills`) · [Interactive directory](https://mayur.bhopal.dev/skills/)
 - [**video-reels-shorts-skills**](https://github.com/mayurrathi/video-reels-shorts-skills) — 14 production skills for 9:16 vertical video pipelines, FFmpeg, HyperFrames motion graphics, and EBU QA
-- [**stock-market-dashboard**](https://github.com/mayurrathi/stock-market-dashboard) — Real-time NSE & BSE stock market intelligence dashboard
+- [**apps.bhopal.dev**](https://github.com/mayurrathi/apps.bhopal.dev) — Multi-app PWA portal & automated GitHub Pages pipeline for [Bhopal.dev](https://apps.bhopal.dev/) utilities (`React 19`, `Vite`, `Capacitor 8`)
+- [**aikosh-projects**](https://github.com/mayurrathi/aikosh-projects) — Offline-first, bilingual (EN/HI) Crop Logbook PWA with IndexedDB sync, Gemini 2.0 Flash, and Sarvam AI TTS
 - [**mayur.bhopal.dev**](https://mayur.bhopal.dev/) — Google Design–inspired portfolio, interactive CCAI/GECX architecture workbench, and [writing](https://mayur.bhopal.dev/blog/)
 
 ---
